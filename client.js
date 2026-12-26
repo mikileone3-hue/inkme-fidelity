@@ -191,9 +191,19 @@ async function loadClientCard() {
     supabase.rpc('inkme_client_rewards')
   ]);
 
-  if (cardResult.error || rewardsResult.error || !cardResult.data) {
-    console.error(cardResult.error || rewardsResult.error);
-    showError('Non è stato possibile caricare la tua tessera.');
+ if (cardResult.error || rewardsResult.error || !cardResult.data) {
+    console.error('Errore caricamento tessera:', {
+      cardError: cardResult.error,
+      rewardsError: rewardsResult.error,
+      cardData: cardResult.data
+    });
+
+    const details =
+      cardResult.error?.message ||
+      rewardsResult.error?.message ||
+      'Nessun cliente risulta collegato a questo account.';
+
+    showError(details);
     return;
   }
 

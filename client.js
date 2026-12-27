@@ -1,4 +1,4 @@
-﻿import QRCode from 'qrcode';
+import QRCode from 'qrcode';
 import { supabase } from './supabase.js';
 
 const app = document.querySelector('#client-app');
@@ -74,11 +74,17 @@ function authView(mode = 'login') {
 
           <label class="section">
             <div class="muted">PASSWORD</div>
-            <input id="password" type="password"
-              autocomplete="${activation ? 'new-password' : 'current-password'}"
-              minlength="8" placeholder="Almeno 8 caratteri"
-              required
-              style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+              <input id="password" type="password"
+                autocomplete="${activation ? 'new-password' : 'current-password'}"
+                minlength="8" placeholder="Almeno 8 caratteri"
+                required
+                style="flex:1;min-width:0;width:100%;padding:14px;border-radius:8px;">
+              <button type="button" class="secondary" id="toggle-password"
+                style="padding:12px;white-space:nowrap;">
+                Mostra
+              </button>
+            </div>
           </label>
 
           <button class="primary" id="auth-submit" type="submit"
@@ -102,6 +108,16 @@ function authView(mode = 'login') {
       !inkMe · TATTOO LOYALTY CLUB
     </footer>
   `;
+
+  document.querySelector('#toggle-password').onclick = () => {
+    const passwordInput = document.querySelector('#password');
+    const toggleButton = document.querySelector('#toggle-password');
+
+    const visible = passwordInput.type === 'password';
+
+    passwordInput.type = visible ? 'text' : 'password';
+    toggleButton.textContent = visible ? 'Nascondi' : 'Mostra';
+  };
 
   document.querySelector('#switch-mode').onclick = () => {
     authView(activation ? 'login' : 'activate');

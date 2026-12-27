@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 import { supabase } from './supabase.js';
-
+ 
 const app = document.querySelector('#client-app');
 
 function escapeHTML(value) {

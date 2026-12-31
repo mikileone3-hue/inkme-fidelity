@@ -65,6 +65,29 @@ raccoglie testo, risposte e firma grafica. Una firma grafica semplice non viene
 presentata come firma elettronica qualificata o avanzata. L’ora fornita dal
 dispositivo non costituisce una marca temporale affidabile.
 
+## Registrazione Client tramite QR
+
+La migrazione `20261231210000_client_registration_qr.sql` aggiunge un token
+pubblico permanente per ogni Studio e la coda privata
+`studio_registration_requests`. Il QR apre `client.html?join=...` e raccoglie
+nome, cognome e telefono. L'invio crea soltanto una richiesta in attesa:
+non crea un utente Auth e non abilita l'accesso.
+
+La Edge Function `inkme-client-registration` gestisce invio pubblico,
+limitazione delle richieste, lettura della coda, approvazione e rifiuto.
+L'approvazione verifica il proprietario dello Studio, collega un cliente
+esistente non attivato con lo stesso numero oppure crea una nuova tessera.
+Dopo l'approvazione, Studio genera il normale codice temporaneo di attivazione
+tramite `inkme-client-auth`; il cliente sceglie la propria password nel flusso
+di primo accesso già esistente. Nessuna password viene raccolta o conservata
+durante la richiesta QR.
+
+La migrazione e la nuova Edge Function sono presenti nel branch di recupero.
+NON sono state applicate/deployate su Supabase. Il QR e il flusso non saranno
+operativi finché la migrazione non sarà applicata e la funzione non sarà
+distribuita. Verificare anche la politica di conservazione delle richieste
+rifiutate e i limiti anti-abuso prima della pubblicazione.
+
 ## Verifiche locali
 
 Eseguire `node --test tests/studio-*.test.js` e

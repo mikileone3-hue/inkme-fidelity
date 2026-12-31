@@ -297,6 +297,13 @@ function clientsView() {
     </div>
 
     <button class="primary" id="newClient">＋ Aggiungi cliente</button>
+    <section class="panel" id="registrationPanel" style="margin:18px 0;">
+      <div class="eyebrow">NUOVE ISCRIZIONI</div>
+      <h2>QR di registrazione</h2>
+      <p class="muted">Il cliente invia nome e telefono. L'account viene creato solo dopo la tua approvazione.</p>
+      <div id="registrationQr" class="muted">Caricamento QR...</div>
+      <div id="registrationRequests" style="margin-top:16px;">Caricamento richieste...</div>
+    </section>
     <input class="search" id="search" placeholder="Cerca cliente...">
     <div id="clientList">${db.clients.map(c => clientRow(c)).join('') || '<p class="studio-empty">Nessun cliente attivo.</p>'}</div>
     <div id="modal"></div>
@@ -313,6 +320,106 @@ function clientsView() {
   };
 
   bindClientRows();
+  loadRegistrationPanel();
+}
+
+async function loadRegistrationPanel() {
+  const qrHost = $('#registrationQr');
+  const requestsHost = $('#registrationRequests');
+  if (!qrHost || !requestsHost) return;
+  try {
+    const { data: studio, error: studioError } = await supabase
+      .from('studios').select('registration_token').eq('id', studioId).maybeSingle();
+    if (studioError) throw studioError;
+    if (!studio?.registration_token) throw new Error('QR non disponibile. Applica la migrazione di registrazione.');
+    const joinUrl = `${window.location.origin}/client.html?join=${encodeURIComponent(studio.registration_token)}`;
+    const qr = await QRCode.toDataURL(joinUrl, { width: 220, margin: 1 });
+    qrHost.innerHTML = `
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <img src="${qr}" alt="QR registrazione InkMe" style="width:160px;height:160px;background:#fff;padding:8px;border-radius:10px;">
+        <div style="flex:1;min-width:180px;">
+          <p class="muted">QR permanente del tuo studio. Puoi stamparlo e lasciarlo in reception.</p>
+          <button class="secondary" id="copyRegistrationLink" type="button">COPIA LINK</button>
+        </div>
+      </div>`;
+    $('#copyRegistrationLink').onclick = async () => {
+      try { await navigator.clipboard.writeText(joinUrl); alert('Link copiato.'); }
+      catch { prompt('Copia il link di registrazione:', joinUrl); }
+    };
+
+    const { data, error } = await supabase.functions.invoke('inkme-client-registration', {
+      body: { action: 'list', studio_id: studioId }
+    });
+    if (error) throw error;
+    if (!data?.success) throw new Error(data?.error || 'Richieste non disponibili.');
+    const requests = data.requests || [];
+    requestsHost.innerHTML = requests.length ? requests.map(request => `
+      <article class="reward" style="margin-top:10px;">
+        <b>${esc(request.full_name)}</b>
+        <div class="muted">${esc(request.phone)} · ${new Date(request.created_at).toLocaleString('it-IT')}</div>
+        <div class="muted">Stato: ${request.status === 'pending' ? 'In attesa' : request.status === 'approved' ? 'Approvata' : 'Rifiutata'}</div>
+        <div class="formgrid" style="margin-top:8px;">
+          ${request.status === 'pending' ? `
+            <button class="primary" data-registration-approve="${esc(request.id)}">APPROVA</button>
+            <button class="secondary" data-registration-reject="${esc(request.id)}">RIFIUTA</button>
+          ` : ''}
+          ${request.status === 'approved' && request.customer_id ? `
+            <button class="secondary" data-registration-code="${esc(request.customer_id)}">GENERA CODICE ACCESSO</button>
+          ` : ''}
+        </div>
+        <p class="muted" data-registration-result="${esc(request.id)}"></p>
+      </article>`).join('') : '<p class="muted">Nessuna richiesta ricevuta.</p>';
+
+    requestsHost.querySelectorAll('[data-registration-approve]').forEach(button => {
+      button.onclick = async () => {
+        button.disabled = true;
+        const { data: result, error: invokeError } = await supabase.functions.invoke('inkme-client-registration', {
+          body: { action: 'approve', request_id: button.dataset.registrationApprove }
+        });
+        if (invokeError || !result?.success) {
+          alert(invokeError?.message || result?.error || 'Approvazione non riuscita.');
+          button.disabled = false;
+          return;
+        }
+        await loadData();
+        await loadRegistrationPanel();
+      };
+    });
+    requestsHost.querySelectorAll('[data-registration-reject]').forEach(button => {
+      button.onclick = async () => {
+        if (!confirm('Rifiutare questa richiesta?')) return;
+        button.disabled = true;
+        const { data: result, error: invokeError } = await supabase.functions.invoke('inkme-client-registration', {
+          body: { action: 'reject', request_id: button.dataset.registrationReject }
+        });
+        if (invokeError || !result?.success) {
+          alert(invokeError?.message || result?.error || 'Rifiuto non riuscito.');
+          button.disabled = false;
+          return;
+        }
+        await loadRegistrationPanel();
+      };
+    });
+    requestsHost.querySelectorAll('[data-registration-code]').forEach(button => {
+      button.onclick = async () => {
+        button.disabled = true;
+        const { data: result, error: invokeError } = await supabase.functions.invoke('inkme-client-auth', {
+          body: { action: 'generate_activation', customer_id: button.dataset.registrationCode }
+        });
+        if (invokeError || !result?.success) {
+          alert(invokeError?.message || result?.error || 'Generazione codice non riuscita.');
+          button.disabled = false;
+          return;
+        }
+        const target = button.closest('article')?.querySelector('[data-registration-result]');
+        if (target) target.textContent = `Codice: ${result.code} · Scade: ${new Date(result.expires_at).toLocaleTimeString('it-IT')}. Comunicalo al cliente.`;
+        button.disabled = false;
+      };
+    });
+  } catch (error) {
+    qrHost.textContent = error.message || 'QR non disponibile.';
+    requestsHost.textContent = 'Impossibile caricare le richieste.';
+  }
 }
 
 function bindClientRows() {

@@ -52,35 +52,44 @@ Deno.serve(async (req) => {
         .from("studios").select("id").eq("registration_token", token).maybeSingle();
       if (studioError || !studio) return response({ error: "QR dello studio non valido." }, 404);
 
-      // Use the edge proxy's client-IP header; never persist the raw address.
-      const clientIp = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+      // Never store the raw IP. If the proxy supplies no client IP, use a
+      // per-request fingerprint rather than placing every visitor in one shared bucket.
+      const clientIp = req.headers.get("cf-connecting-ip") ||
+        req.headers.get("x-real-ip") ||
+        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
       const userAgent = req.headers.get("user-agent") || "unknown";
-      const fingerprint = await sha256(clientIp + "|" + userAgent);
-      const sinceHour = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-      const sinceDay = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const fingerprint = await sha256(
+        clientIp ? clientIp + "|" + userAgent : crypto.randomUUID() + "|" + userAgent
+      );
 
-      const [ipCount, phoneCount] = await Promise.all([
-        admin.from("studio_registration_requests").select("id", { count: "exact", head: true })
-          .eq("request_fingerprint", fingerprint).gte("created_at", sinceHour),
-        admin.from("studio_registration_requests").select("id", { count: "exact", head: true })
-          .eq("studio_id", studio.id).eq("phone_normalized", phone).gte("created_at", sinceDay),
-      ]);
-      if (ipCount.error || phoneCount.error) return response({ error: "Invio non disponibile. Riprova." }, 503);
-      if ((ipCount.count || 0) >= 5 || (phoneCount.count || 0) >= 3) {
-        return response({ error: "Troppe richieste. Riprova più tardi." }, 429);
-      }
-
-      const { error } = await admin.from("studio_registration_requests").insert({
-        studio_id: studio.id,
-        full_name: fullName,
-        phone: "+" + phone,
-        phone_normalized: phone,
-        request_fingerprint: fingerprint,
-      });
-      if (error) {
-        if (error.code === "23505") return response({ success: true, message: "Richiesta già inviata. Attendi la conferma dello studio." });
-        console.error("Registration request insert failed", error);
+      const { data: created, error: createError } = await admin.rpc(
+        "inkme_registration_create_request",
+        {
+          p_studio_id: studio.id,
+          p_full_name: fullName,
+          p_phone: phone,
+          p_fingerprint: fingerprint,
+        }
+      );
+      if (createError) {
+        const message = String(createError.message || "");
+        if (/Troppe richieste/i.test(message)) {
+          return response({ error: message }, 429);
+        }
+        console.error("Registration request RPC failed", {
+          code: createError.code,
+          message,
+        });
         return response({ error: "Non è stato possibile inviare la richiesta." }, 500);
+      }
+      if (!created?.success) {
+        return response({ error: "Non è stato possibile inviare la richiesta." }, 500);
+      }
+      if (created.duplicate) {
+        return response({
+          success: true,
+          message: "Richiesta già inviata. Attendi la conferma dello studio."
+        });
       }
       return response({ success: true, message: "Richiesta inviata. Lo studio ti contatterà dopo la verifica." });
     }

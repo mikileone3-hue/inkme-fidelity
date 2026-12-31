@@ -52,9 +52,10 @@ Deno.serve(async (req) => {
         .from("studios").select("id").eq("registration_token", token).maybeSingle();
       if (studioError || !studio) return response({ error: "QR dello studio non valido." }, 404);
 
-      const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+      // Use the edge proxy's client-IP header; never persist the raw address.
+      const clientIp = req.headers.get("cf-connecting-ip") || "unknown";
       const userAgent = req.headers.get("user-agent") || "unknown";
-      const fingerprint = await sha256(forwarded + "|" + userAgent);
+      const fingerprint = await sha256(clientIp + "|" + userAgent);
       const sinceHour = new Date(Date.now() - 60 * 60 * 1000).toISOString();
       const sinceDay = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 

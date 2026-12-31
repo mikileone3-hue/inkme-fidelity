@@ -86,9 +86,10 @@ begin
     if exists(select 1 from public.customers c where c.id=v_customer_id and c.auth_user_id is not null) then
       raise exception 'Questo numero è già associato a un account';
     end if;
-    update public.customers
-      set name=v_request.full_name, phone=v_request.phone
-      where id=v_customer_id and studio_id=v_request.studio_id;
+    if exists(select 1 from public.studio_registration_requests r
+      where r.customer_id=v_customer_id and r.status='approved') then
+      raise exception 'Questo cliente ha già una richiesta approvata';
+    end if;
   else
     insert into public.customers(studio_id,name,phone)
       values(v_request.studio_id,v_request.full_name,v_request.phone)

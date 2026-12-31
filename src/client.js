@@ -420,8 +420,8 @@ function registrationView(studioToken) {
     event.preventDefault();
     const button = document.querySelector('#registration-submit');
     const message = document.querySelector('#registration-message');
-    const firstName = document.querySelector('#registration-first-name').value.trim().replace(/\\s+/g, ' ');
-    const lastName = document.querySelector('#registration-last-name').value.trim().replace(/\\s+/g, ' ');
+    const firstName = document.querySelector('#registration-first-name').value.trim().replace(/\s+/g, ' ');
+    const lastName = document.querySelector('#registration-last-name').value.trim().replace(/\s+/g, ' ');
     const fullName = firstName + ' ' + lastName;
     const phone = normalizePhone(document.querySelector('#registration-phone').value);
     if (firstName.length < 1 || firstName.length > 60 || lastName.length < 1 || lastName.length > 60 || !phone.startsWith('39') || phone.length !== 12) {

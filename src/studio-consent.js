@@ -87,7 +87,7 @@ export function renderConsentForm(root, { customer, appointment, template, onSig
     input.type = type; input.value = value; input.required = required;
     wrap.append(input); form.append(wrap); return input;
   };
-  const customerNameParts = String(customer.name || '').trim().split(/\\s+/).filter(Boolean);
+  const customerNameParts = String(customer.name || '').trim().split(/\s+/).filter(Boolean);
   const suggestedFirstName = customer.first_name || customerNameParts.shift() || '';
   const suggestedSurname = customer.last_name || customerNameParts.join(' ');
   const name = field('Nome', 'text', suggestedFirstName);

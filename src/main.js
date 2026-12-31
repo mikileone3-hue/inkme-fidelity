@@ -343,8 +343,25 @@ async function loadRegistrationPanel() {
         </div>
       </div>`;
     $('#copyRegistrationLink').onclick = async () => {
-      try { await navigator.clipboard.writeText(joinUrl); alert('Link copiato.'); }
-      catch { prompt('Copia il link di registrazione:', joinUrl); }
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(joinUrl);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = joinUrl;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('Copia automatica non disponibile');
+        }
+        alert('Link copiato.');
+      } catch {
+        qrHost.insertAdjacentHTML('beforeend', `<input aria-label="Link registrazione" readonly value="${esc(joinUrl)}" style="width:100%;margin-top:12px;">`);
+      }
     };
 
     const { data, error } = await supabase.functions.invoke('inkme-client-registration', {

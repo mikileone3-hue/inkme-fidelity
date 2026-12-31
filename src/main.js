@@ -332,7 +332,7 @@ async function loadRegistrationPanel() {
       .from('studios').select('registration_token').eq('id', studioId).maybeSingle();
     if (studioError) throw studioError;
     if (!studio?.registration_token) throw new Error('QR non disponibile. Applica la migrazione di registrazione.');
-    const joinUrl = `${window.location.origin}/client.html?join=${encodeURIComponent(studio.registration_token)}`;
+    const joinUrl = `https://inkme-fidelity-gpmy.netlify.app/client.html?join=${encodeURIComponent(studio.registration_token)}`;
     const qr = await QRCode.toDataURL(joinUrl, { width: 220, margin: 1 });
     qrHost.innerHTML = `
       <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">

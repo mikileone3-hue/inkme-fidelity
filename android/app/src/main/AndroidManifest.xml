@@ -22,6 +22,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Public registration URL. Verified App Links need assetlinks.json
+                 with the release signing certificate fingerprint before autoVerify can be enabled. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="inkme-fidelity-gpmy.netlify.app"
+                    android:pathPrefix="/client.html" />
+            </intent-filter>
+
         </activity>
 
         <provider

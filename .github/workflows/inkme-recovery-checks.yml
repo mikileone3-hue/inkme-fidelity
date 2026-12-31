@@ -51,7 +51,8 @@ jobs:
       - name: Build Studio web bundle
         run: npx vite build --config vite.studio.config.js
       - name: Sync Studio Android
-        run: npx cap sync android --config native/studio/capacitor.config.json
+        working-directory: native/studio
+        run: npx cap sync android
       - name: Build Studio debug APK
         working-directory: native/studio/android
         run: ./gradlew assembleDebug

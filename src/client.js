@@ -1,6 +1,7 @@
 ﻿import QRCode from 'qrcode';
 import { supabase } from './supabase.js';
 import { PushNotifications } from '@capacitor/push-notifications';
+import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 const app = document.querySelector('#client-app');
 let pushListenersRegistered = false;
@@ -864,6 +865,40 @@ supabase.auth.onAuthStateChange((event, session) => {
   }
 });
 
-const registrationToken = new URLSearchParams(window.location.search).get('join');
-if (registrationToken) registrationView(registrationToken);
-else loadClientCard();
+function handleRegistrationUrl(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    const allowedHosts = new Set([
+      'inkme-fidelity-gpmy.netlify.app',
+      window.location.host
+    ]);
+    if (!allowedHosts.has(url.host) || !url.pathname.endsWith('/client.html')) return false;
+    const token = url.searchParams.get('join');
+    if (!token) return false;
+    registrationView(token);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function bootstrapClient() {
+  let openedFromRegistrationLink = handleRegistrationUrl(window.location.href);
+
+  if (Capacitor.isNativePlatform()) {
+    try {
+      await App.addListener('appUrlOpen', event => {
+        handleRegistrationUrl(event.url);
+      });
+      const launch = await App.getLaunchUrl();
+      if (launch?.url) openedFromRegistrationLink =
+        handleRegistrationUrl(launch.url) || openedFromRegistrationLink;
+    } catch (error) {
+      console.error('Deep link InkMe non disponibile:', error);
+    }
+  }
+
+  if (!openedFromRegistrationLink) loadClientCard();
+}
+
+bootstrapClient();

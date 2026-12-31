@@ -243,9 +243,10 @@ begin
   select * into v_old from public.studio_consent_templates t where t.studio_id=p_studio_id and t.operation_id=p_operation_id;
   if found then
     if v_old.title<>btrim(p_template->>'title') or v_old.declaration<>btrim(p_template->>'declaration')
-      or v_old.questions<>p_template->'questions' or v_old.active<>coalesce((p_template->>'active')::boolean,false)
-      then raise exception 'Identificativo operazione già utilizzato'; end if;
-    return jsonb_build_object('id',v_old.id,'version',v_old.version,'existing',true);
+      or v_old.questions<>p_template->'questions' then
+      raise exception 'Identificativo operazione già utilizzato';
+    end if;
+    return jsonb_build_object('id',v_old.id,'version',v_old.version,'active',v_old.active,'existing',true);
   end if;
   select coalesce(max(t.version),0)+1 into v_version from public.studio_consent_templates t where t.studio_id=p_studio_id;
   if coalesce((p_template->>'active')::boolean,false) then
@@ -282,7 +283,20 @@ begin
     then raise exception 'Dati o firma non validi'; end if;
   v_customer:=public.inkme_studio_lock_appointment(p_studio_id,v_appointment);
   select * into v_old from public.studio_consents c where c.studio_id=p_studio_id and c.operation_id=p_operation_id;
-  if found then return jsonb_build_object('id',v_old.id,'existing',true); end if;
+  if found then
+    if v_old.appointment_id<>v_appointment or v_old.customer_id<>v_customer
+      or v_old.template_id<>v_template_id
+      or v_old.template_version is distinct from (p_document->>'template_version')::integer
+      or v_old.supersedes_id is distinct from v_previous
+      or v_old.name<>v_name or v_old.surname<>v_surname or v_old.treatment<>v_treatment
+      or v_old.declaration<>p_document->>'declaration'
+      or v_old.question_snapshot is distinct from p_document->'question_snapshot'
+      or v_old.answers is distinct from p_document->'answers'
+      or v_old.signature_png<>p_document->>'signature_png' then
+      raise exception 'Identificativo operazione già utilizzato';
+    end if;
+    return jsonb_build_object('id',v_old.id,'existing',true);
+  end if;
   select * into v_template from public.studio_consent_templates t
     where t.id=v_template_id and t.studio_id=p_studio_id and t.active=true;
   if not found or v_template.version is distinct from (p_document->>'template_version')::integer
@@ -294,7 +308,7 @@ begin
     then raise exception 'Versione precedente non disponibile'; end if;
   if exists(select 1 from jsonb_array_elements(v_template.questions) q
     where nullif(q->>'id','') is null or nullif(q->>'label','') is null
-      or q->>'type' not in ('text','checkbox')
+      or coalesce(q->>'type','') not in ('text','checkbox')
       or coalesce((q->>'required')::boolean,false) not in (true,false))
     then raise exception 'Configurazione domande del modello non valida'; end if;
   if exists(select 1 from jsonb_array_elements(v_template.questions) q

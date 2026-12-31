@@ -20,7 +20,7 @@ export default defineConfig({
         const modules = Object.values(bundle)
           .filter(item => item.type === 'chunk')
           .flatMap(item => Object.keys(item.modules))
-          .map(id => id.replaceAll('\\', '/'));
+          .map(id => id.replaceAll('\\\\', '/'));
         if (!modules.some(id => id.endsWith('/src/client.js')) ||
             modules.some(id => id.endsWith('/src/main.js'))) {
           throw new Error('La build iOS deve contenere il Client e nessun modulo ADMIN.');
@@ -29,9 +29,8 @@ export default defineConfig({
         if (!html || html.type !== 'asset') {
           throw new Error('Pagina client.html non generata.');
         }
-        html.fileName = 'index.html';
-        bundle['index.html'] = html;
-        delete bundle['client.html'];
+        // Keep the QR's /client.html deep link and also publish the same Client at /.
+        bundle['index.html'] = { ...html, fileName: 'index.html' };
       }
     }
   }]

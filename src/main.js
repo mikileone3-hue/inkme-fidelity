@@ -765,16 +765,12 @@ async function adjustPoints(id, amount, description) {
       }
     });
 
-  console.log('RISULTATO PUSH:', pushData);
-  alert('CODICE AGGIORNATO');
-  console.log('ERRORE PUSH:', pushError);
-
-  alert(
-    'Risultato push:\n' +
-    JSON.stringify(pushData) +
-    '\nErrore:\n' +
-    JSON.stringify(pushError)
-  );
+  if (pushError) {
+    console.error('Punti aggiornati, ma notifica non inviata:', pushError);
+  } else {
+    console.log('Notifica punti inviata:', pushData);
+  }
+  alert('Punti aggiornati correttamente.');
 }
 
 async function pointsForm(id) {

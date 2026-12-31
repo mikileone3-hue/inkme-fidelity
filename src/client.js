@@ -387,6 +387,61 @@ function authView(mode = 'login') {
   };
 }
 
+function registrationView(studioToken) {
+  resetClientPresentation();
+  if (!/^[0-9a-f-]{36}$/i.test(studioToken || '')) {
+    app.innerHTML = '<main class="card"><h1>QR non valido</h1><p class="muted">Il collegamento dello studio non è corretto.</p></main>';
+    return;
+  }
+  app.innerHTML = `
+    <header class="header"><div class="brand">!inkMe</div><div class="subtitle">TATTOO LOYALTY CLUB</div></header>
+    <main><section class="card">
+      <div class="eyebrow">REGISTRAZIONE CLIENTE</div>
+      <h1 class="customer-name">Entra in InkMe</h1>
+      <p class="muted">Invia i tuoi dati allo studio. La registrazione sarà attiva solo dopo la sua approvazione.</p>
+      <form id="registration-form">
+        <label class="section"><div class="muted">NOME E COGNOME</div>
+          <input id="registration-name" type="text" maxlength="120" autocomplete="name" placeholder="Nome e cognome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <label class="section"><div class="muted">NUMERO DI TELEFONO</div>
+          <input id="registration-phone" type="tel" autocomplete="tel" placeholder="333 1234567" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <button class="primary" id="registration-submit" type="submit" style="width:100%;margin-top:20px;">INVIA RICHIESTA</button>
+      </form>
+      <p id="registration-message" class="muted" role="status" style="margin-top:16px;"></p>
+    </section></main>
+    <footer class="footer">!inkMe · TATTOO LOYALTY CLUB</footer>
+  `;
+  const form = document.querySelector('#registration-form');
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const button = document.querySelector('#registration-submit');
+    const message = document.querySelector('#registration-message');
+    const fullName = document.querySelector('#registration-name').value.trim().replace(/\\s+/g, ' ');
+    const phone = normalizePhone(document.querySelector('#registration-phone').value);
+    if (fullName.length < 2 || fullName.length > 120 || !phone.startsWith('39') || phone.length !== 12) {
+      message.textContent = 'Controlla nome, cognome e numero di telefono.';
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'INVIO...';
+    try {
+      const { data, error } = await supabase.functions.invoke('inkme-client-registration', {
+        body: { action: 'request', studio_token: studioToken, full_name: fullName, phone }
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || 'Invio non riuscito.');
+      form.remove();
+      message.textContent = data.message || 'Richiesta inviata. Attendi la conferma dello studio.';
+      message.style.color = '#65b987';
+    } catch (error) {
+      message.textContent = error.message || 'Invio non riuscito. Riprova.';
+      button.disabled = false;
+      button.textContent = 'INVIA RICHIESTA';
+    }
+  };
+}
+
 function showError(message) {
   resetClientPresentation();
   app.innerHTML = `
@@ -804,4 +859,6 @@ supabase.auth.onAuthStateChange((event, session) => {
   }
 });
 
-loadClientCard();
+const registrationToken = new URLSearchParams(window.location.search).get('join');
+if (registrationToken) registrationView(registrationToken);
+else loadClientCard();

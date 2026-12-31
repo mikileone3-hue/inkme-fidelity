@@ -51,13 +51,15 @@ test('consent submits the displayed template version and signature snapshot', as
     const root = new Node('root');
     let saved;
     renderConsentForm(root, {
-      customer: { id: 'c', first_name: 'Ada', last_name: 'Rossi' }, appointment: { id: 'a', description: 'Seduta' },
+      customer: { id: 'c', name: 'Ada Rossi' }, appointment: { id: 'a', description: 'Seduta' },
       template: { id: 't', version: 3, declaration: 'Testo da revisionare',
         questions: [{ id: 'q', label: 'Domanda', type: 'text', required: true }] },
       supersedesId: 'old', onSign: async payload => { saved = payload; }
     });
     const form = root.children[0];
     const inputs = form.children.filter(n => n.tag === 'label').map(n => n.children[0]);
+    assert.equal(inputs[0].value, 'Ada');
+    assert.equal(inputs[1].value, 'Rossi');
     inputs[3].value = 'Risposta'; inputs[4].checked = true;
     const canvas = form.children.find(n => n.tag === 'canvas');
     canvas.events.pointerdown({ pointerId: 1, clientX: 20, clientY: 20, preventDefault() {} });

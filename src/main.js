@@ -399,6 +399,9 @@ async function loadRegistrationPanel() {
           return;
         }
         await loadData();
+        const clientList = $('#clientList');
+        if (clientList) clientList.innerHTML = db.clients.map(client => clientRow(client)).join('') || '<p class="studio-empty">Nessun cliente attivo.</p>';
+        bindClientRows();
         await loadRegistrationPanel();
       };
     });

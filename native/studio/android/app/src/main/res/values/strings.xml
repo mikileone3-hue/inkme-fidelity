@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Inkme Studio</string>
+    <string name="title_activity_main">Inkme Studio</string>
+    <string name="package_name">it.inkme.studio</string>
+    <string name="custom_url_scheme">it.inkme.studio</string>
+</resources>

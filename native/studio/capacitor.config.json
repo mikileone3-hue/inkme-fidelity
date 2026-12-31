@@ -1,0 +1,8 @@
+{
+  "appId": "it.inkme.studio",
+  "appName": "Inkme Studio",
+  "webDir": "../../dist-studio",
+  "server": {
+    "androidScheme": "https"
+  }
+}

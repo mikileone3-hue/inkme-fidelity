@@ -1,0 +1,32 @@
+name: InkMe recovery checks
+
+on:
+  push:
+    branches:
+      - recovery/inkme-local-20261231
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Studio unit tests
+        run: npm run test:studio
+      - name: Build web app
+        run: npm run build
+      - name: Build Studio app
+        run: npx vite build --config vite.studio.config.js
+      - name: Build iOS Client app
+        run: npx vite build --config vite.ios-client.config.js

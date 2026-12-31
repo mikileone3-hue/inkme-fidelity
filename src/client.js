@@ -400,8 +400,11 @@ function registrationView(studioToken) {
       <h1 class="customer-name">Entra in InkMe</h1>
       <p class="muted">Invia i tuoi dati allo studio. La registrazione sarà attiva solo dopo la sua approvazione.</p>
       <form id="registration-form">
-        <label class="section"><div class="muted">NOME E COGNOME</div>
-          <input id="registration-name" type="text" maxlength="120" autocomplete="name" placeholder="Nome e cognome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        <label class="section"><div class="muted">NOME</div>
+          <input id="registration-first-name" type="text" maxlength="60" autocomplete="given-name" placeholder="Nome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <label class="section"><div class="muted">COGNOME</div>
+          <input id="registration-last-name" type="text" maxlength="60" autocomplete="family-name" placeholder="Cognome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
         </label>
         <label class="section"><div class="muted">NUMERO DI TELEFONO</div>
           <input id="registration-phone" type="tel" autocomplete="tel" placeholder="333 1234567" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
@@ -417,9 +420,11 @@ function registrationView(studioToken) {
     event.preventDefault();
     const button = document.querySelector('#registration-submit');
     const message = document.querySelector('#registration-message');
-    const fullName = document.querySelector('#registration-name').value.trim().replace(/\\s+/g, ' ');
+    const firstName = document.querySelector('#registration-first-name').value.trim().replace(/\\s+/g, ' ');
+    const lastName = document.querySelector('#registration-last-name').value.trim().replace(/\\s+/g, ' ');
+    const fullName = firstName + ' ' + lastName;
     const phone = normalizePhone(document.querySelector('#registration-phone').value);
-    if (fullName.length < 2 || fullName.length > 120 || !phone.startsWith('39') || phone.length !== 12) {
+    if (firstName.length < 1 || firstName.length > 60 || lastName.length < 1 || lastName.length > 60 || !phone.startsWith('39') || phone.length !== 12) {
       message.textContent = 'Controlla nome, cognome e numero di telefono.';
       return;
     }

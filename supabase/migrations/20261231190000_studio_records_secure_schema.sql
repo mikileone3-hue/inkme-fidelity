@@ -236,9 +236,9 @@ begin
     or nullif(btrim(p_template->>'declaration'),'') is null
     or jsonb_typeof(p_template->'questions') is distinct from 'array'
     then raise exception 'Modello non valido'; end if;
-  perform public.inkme_studio_lock_appointment(p_studio_id,
-    (select a.id from public.appointments a join public.customers c on c.id=a.customer_id and c.studio_id=a.studio_id
-     where a.studio_id=p_studio_id order by a.created_at limit 1));
+  if auth.uid() is null or not exists (
+    select 1 from public.studios s where s.id=p_studio_id and s.owner_id=auth.uid()
+  ) then raise exception 'Studio non autorizzato'; end if;
   perform pg_advisory_xact_lock(hashtextextended('inkme-template:'||p_studio_id::text,0));
   select * into v_old from public.studio_consent_templates t where t.studio_id=p_studio_id and t.operation_id=p_operation_id;
   if found then

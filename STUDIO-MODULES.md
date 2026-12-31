@@ -5,13 +5,19 @@
 L’Agenda usa la tabella esistente `appointments`. Le date vengono mostrate e
 inviate nel fuso Europe/Rome. Una nuova seduta parte come richiesta. Gli orari
 ambigui o inesistenti nel cambio dell’ora devono essere scelti nuovamente.
-La migrazione locale dell’Agenda non è stata applicata da questo intervento.
+Le migrazioni Agenda 20261229090000_studio_agenda_details.sql e
+20261231200000_studio_agenda_integrity.sql sono presenti nel branch di recupero.
+La seconda rende idempotente il trigger, valida il cliente rispetto allo studio
+e serializza il controllo delle sovrapposizioni. Nessuna delle due è stata
+applicata al progetto remoto.
 
 Pagamenti e consensi sono collegati all’Agenda tramite una sezione espandibile.
-L’interfaccia carica gli archivi solo quando viene aperta. Il collegamento è
-preparato per il contratto seguente, ancora da implementare sul backend.
-Senza tali archivi e operazioni il modulo segnala indisponibilità e non può
-registrare dati. Nessuna operazione è stata eseguita sul progetto remoto.
+L’interfaccia carica gli archivi solo quando viene aperta. La migrazione
+20261231190000_studio_records_secure_schema.sql definisce tabelle, RLS,
+vincoli relazionali e operazioni transazionali con verifica del proprietario.
+È stata aggiunta al branch di recupero, ma NON è stata applicata a Supabase.
+Finché non viene revisionata e applicata in un ambiente autorizzato, il modulo
+segnala l’archivio non disponibile e non registra dati.
 
 ## Agenda
 
@@ -39,15 +45,14 @@ Le operazioni applicative previste sono
 - `inkme_studio_save_consent_template`
 - `inkme_studio_sign_consent`
 
-Le firme degli argomenti sono in `src/studio-records.js`. Queste operazioni
-non sono state create sul backend. Il contratto richiede gestione atomica del
+Le firme degli argomenti sono in `src/studio-records.js`. Queste operazioni sono definite nella migrazione di sicurezza indicata sopra,
+ma non sono ancora state create sul backend remoto. Il contratto richiede gestione atomica del
 residuo e degli identificativi di operazione, rettifiche non distruttive e
 versioni dei documenti conservate integralmente. Prima di attivare i moduli
 occorrono migrazioni e autorizzazioni adeguate, da predisporre e verificare
-separatamente sullo schema effettivo. Le bozze in `supabase/drafts/` contengono
-le definizioni strutturali e la logica transazionale proposta. Entrambe
-interrompono intenzionalmente l’esecuzione. Non sono migrazioni applicabili,
-non configurano gli accessi e non sono state eseguite su PostgreSQL.
+separatamente sullo schema effettivo. Le bozze in `supabase/drafts/` restano documenti storici non applicabili:
+entrambe interrompono intenzionalmente l’esecuzione. Usare come base di
+revisione le migrazioni versionate, non le bozze.
 Non applicare la sola migrazione Agenda
 aspettandosi che crei gli archivi di pagamento o consenso.
 

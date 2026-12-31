@@ -248,6 +248,9 @@ begin
     return jsonb_build_object('id',v_old.id,'version',v_old.version,'existing',true);
   end if;
   select coalesce(max(t.version),0)+1 into v_version from public.studio_consent_templates t where t.studio_id=p_studio_id;
+  if coalesce((p_template->>'active')::boolean,false) then
+    update public.studio_consent_templates set active=false where studio_id=p_studio_id and active=true;
+  end if;
   insert into public.studio_consent_templates(studio_id,operation_id,version,title,declaration,questions,active)
   values(p_studio_id,p_operation_id,v_version,btrim(p_template->>'title'),btrim(p_template->>'declaration'),
     p_template->'questions',coalesce((p_template->>'active')::boolean,false)) returning id into v_id;
@@ -290,10 +293,21 @@ begin
     where c.id=v_previous and c.studio_id=p_studio_id and c.appointment_id=v_appointment and c.customer_id=v_customer)
     then raise exception 'Versione precedente non disponibile'; end if;
   if exists(select 1 from jsonb_array_elements(v_template.questions) q
+    where nullif(q->>'id','') is null or nullif(q->>'label','') is null
+      or q->>'type' not in ('text','checkbox')
+      or coalesce((q->>'required')::boolean,false) not in (true,false))
+    then raise exception 'Configurazione domande del modello non valida'; end if;
+  if exists(select 1 from jsonb_array_elements(v_template.questions) q
     where coalesce((q->>'required')::boolean,false)
       and (not (p_document->'answers' ? (q->>'id'))
-        or nullif(btrim(p_document->'answers'->>(q->>'id')),'') is null))
+        or (q->>'type'='text' and nullif(btrim(p_document->'answers'->>(q->>'id')),'') is null)
+        or (q->>'type'='checkbox' and p_document->'answers'->(q->>'id') is distinct from 'true'::jsonb)))
     then raise exception 'Risposte obbligatorie mancanti'; end if;
+  if exists(select 1 from jsonb_array_elements(v_template.questions) q
+    where p_document->'answers' ? (q->>'id')
+      and ((q->>'type'='checkbox' and jsonb_typeof(p_document->'answers'->(q->>'id')) <> 'boolean')
+        or (q->>'type'='text' and jsonb_typeof(p_document->'answers'->(q->>'id')) <> 'string')))
+    then raise exception 'Formato delle risposte non valido'; end if;
   insert into public.studio_consents(studio_id,customer_id,appointment_id,operation_id,template_id,template_version,
     supersedes_id,name,surname,treatment,declaration,question_snapshot,answers,signature_png,signed_at,signed_by)
   values(p_studio_id,v_customer,v_appointment,p_operation_id,v_template.id,v_template.version,v_previous,

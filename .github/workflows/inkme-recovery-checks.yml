@@ -55,7 +55,7 @@ jobs:
         run: npx cap sync android
       - name: Build Studio debug APK
         working-directory: native/studio/android
-        run: ./gradlew assembleDebug
+        run: bash gradlew assembleDebug
       - name: Build Client web bundle
         run: |
           npx vite build --config vite.ios-client.config.js
@@ -65,7 +65,7 @@ jobs:
         run: npx cap sync android
       - name: Build Client debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: bash gradlew assembleDebug
       - name: Upload Android APKs
         uses: actions/upload-artifact@v4
         with:

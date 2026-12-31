@@ -15,7 +15,8 @@
     "@capacitor/push-notifications": "^9.0.3",
     "@supabase/supabase-js": "^2.49.1",
     "html5-qrcode": "^2.3.8",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "@capacitor/app": "^9.0.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.1",

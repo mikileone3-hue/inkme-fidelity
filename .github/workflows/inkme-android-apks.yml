@@ -13,6 +13,7 @@ on:
       - 'capacitor.config.json'
       - 'android/**'
       - 'native/studio/**'
+      - 'native/ios-client/**'
       - 'package.json'
       - '.github/scripts/**'
   workflow_dispatch:

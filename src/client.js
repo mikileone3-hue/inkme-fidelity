@@ -394,28 +394,39 @@ function registrationView(studioToken) {
     app.innerHTML = '<main class="card"><h1>QR non valido</h1><p class="muted">Il collegamento dello studio non è corretto.</p></main>';
     return;
   }
+
+  const storageKey = `inkme-registration-claim:${studioToken}`;
+  const savedClaimToken = localStorage.getItem(storageKey);
   app.innerHTML = `
     <header class="header"><div class="brand">!inkMe</div><div class="subtitle">TATTOO LOYALTY CLUB</div></header>
     <main><section class="card">
       <div class="eyebrow">REGISTRAZIONE CLIENTE</div>
       <h1 class="customer-name">Entra in InkMe</h1>
-      <p class="muted">Invia i tuoi dati allo studio. La registrazione sarà attiva solo dopo la sua approvazione.</p>
-      <form id="registration-form">
-        <label class="section"><div class="muted">NOME</div>
-          <input id="registration-first-name" type="text" maxlength="60" autocomplete="given-name" placeholder="Nome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
-        </label>
-        <label class="section"><div class="muted">COGNOME</div>
-          <input id="registration-last-name" type="text" maxlength="60" autocomplete="family-name" placeholder="Cognome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
-        </label>
-        <label class="section"><div class="muted">NUMERO DI TELEFONO</div>
-          <input id="registration-phone" type="tel" autocomplete="tel" placeholder="333 1234567" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
-        </label>
-        <button class="primary" id="registration-submit" type="submit" style="width:100%;margin-top:20px;">INVIA RICHIESTA</button>
-      </form>
-      <p id="registration-message" class="muted" role="status" style="margin-top:16px;"></p>
+      <p class="muted">Invia i tuoi dati allo studio. Dopo l'approvazione potrai creare la password direttamente da questo dispositivo.</p>
+      ${savedClaimToken ? '' : `
+        <form id="registration-form">
+          <label class="section"><div class="muted">NOME</div>
+            <input id="registration-first-name" type="text" maxlength="60" autocomplete="given-name" placeholder="Nome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+          </label>
+          <label class="section"><div class="muted">COGNOME</div>
+            <input id="registration-last-name" type="text" maxlength="60" autocomplete="family-name" placeholder="Cognome" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+          </label>
+          <label class="section"><div class="muted">NUMERO DI TELEFONO</div>
+            <input id="registration-phone" type="tel" autocomplete="tel" placeholder="333 1234567" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+          </label>
+          <button class="primary" id="registration-submit" type="submit" style="width:100%;margin-top:20px;">INVIA RICHIESTA</button>
+        </form>
+      `}
+      <p id="registration-message" class="muted" role="status" aria-live="polite" style="margin-top:16px;">${savedClaimToken ? 'Richiesta già inviata. Verifica approvazione dello studio...' : ''}</p>
     </section></main>
     <footer class="footer">!inkMe · TATTOO LOYALTY CLUB</footer>
   `;
+
+  if (savedClaimToken) {
+    void pollRegistrationClaim(studioToken, savedClaimToken);
+    return;
+  }
+
   const form = document.querySelector('#registration-form');
   form.onsubmit = async event => {
     event.preventDefault();
@@ -436,10 +447,12 @@ function registrationView(studioToken) {
         body: { action: 'request', studio_token: studioToken, full_name: fullName, phone }
       });
       if (error) throw error;
-      if (!data?.success) throw new Error(data?.error || 'Invio non riuscito.');
+      if (!data?.success || !data?.claim_token) throw new Error(data?.error || 'Invio non riuscito.');
+      localStorage.setItem(storageKey, data.claim_token);
       form.remove();
-      message.textContent = data.message || 'Richiesta inviata. Attendi la conferma dello studio.';
+      message.textContent = data.message || 'Richiesta inviata. Attendi l’approvazione dello studio.';
       message.style.color = '#65b987';
+      void pollRegistrationClaim(studioToken, data.claim_token);
     } catch (error) {
       message.textContent = error.message || 'Invio non riuscito. Riprova.';
       button.disabled = false;
@@ -448,6 +461,89 @@ function registrationView(studioToken) {
   };
 }
 
+async function pollRegistrationClaim(studioToken, claimToken) {
+  const storageKey = `inkme-registration-claim:${studioToken}`;
+  const message = document.querySelector('#registration-message');
+  if (!message || localStorage.getItem(storageKey) !== claimToken) return;
+
+  try {
+    const { data, error } = await supabase.functions.invoke('inkme-client-registration', {
+      body: { action: 'check_claim', claim_token: claimToken }
+    });
+    if (error) throw error;
+    if (!data?.success) throw new Error(data?.error || 'Verifica richiesta non riuscita.');
+
+    if (data.status === 'pending') {
+      message.textContent = 'Richiesta ricevuta. In attesa dell’approvazione dello studio...';
+      setTimeout(() => void pollRegistrationClaim(studioToken, claimToken), 5000);
+      return;
+    }
+    if (data.status === 'rejected') {
+      message.textContent = 'La richiesta non è stata approvata. Rivolgiti allo studio.';
+      localStorage.removeItem(storageKey);
+      return;
+    }
+    if (data.status !== 'approved') throw new Error('Stato della richiesta non valido.');
+
+    const phone = data.phone;
+    const card = message.closest('.card');
+    card.querySelector('h1').textContent = 'Crea la tua password';
+    card.querySelector('p.muted').textContent = 'La registrazione è stata approvata. Scegli una password di almeno 8 caratteri.';
+    card.querySelector('#registration-form')?.remove();
+    message.insertAdjacentHTML('beforebegin', `
+      <form id="registration-claim-form">
+        <label class="section"><div class="muted">NUOVA PASSWORD</div>
+          <input id="registration-password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <label class="section"><div class="muted">CONFERMA PASSWORD</div>
+          <input id="registration-password-confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <button class="primary" id="registration-claim-submit" type="submit" style="width:100%;margin-top:16px;">CREA ACCOUNT</button>
+      </form>
+    `);
+    message.textContent = 'Account approvato. Completa il primo accesso.';
+    const claimForm = document.querySelector('#registration-claim-form');
+    claimForm.onsubmit = async event => {
+      event.preventDefault();
+      const password = document.querySelector('#registration-password').value;
+      const confirmation = document.querySelector('#registration-password-confirm').value;
+      const button = document.querySelector('#registration-claim-submit');
+      if (password.length < 8 || password.length > 72 || password !== confirmation) {
+        message.textContent = password !== confirmation ? 'Le password non coincidono.' : 'La password deve contenere almeno 8 caratteri.';
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'CREAZIONE ACCOUNT...';
+      try {
+        const { data: result, error: claimError } = await supabase.functions.invoke('inkme-client-registration', {
+          body: { action: 'claim', claim_token: claimToken, password }
+        });
+        if (claimError) throw claimError;
+        if (!result?.success) throw new Error(result?.error || 'Creazione account non riuscita.');
+        const { error: loginError } = await supabase.auth.signInWithPassword({
+          email: `${phone}@login.inkme.invalid`,
+          password
+        });
+        if (loginError) throw loginError;
+        localStorage.removeItem(storageKey);
+        await loadClientCard();
+      } catch (error) {
+        message.textContent = error.message || 'Attivazione non riuscita. Riprova.';
+        button.disabled = false;
+        button.textContent = 'CREA ACCOUNT';
+      }
+    };
+  } catch (error) {
+    message.textContent = error.message || 'Richiesta non verificabile.';
+    if (/scaduta|già utilizzata|non valido/i.test(message.textContent)) {
+      localStorage.removeItem(storageKey);
+      message.insertAdjacentHTML('afterend', '<button class="secondary" id="registration-restart" type="button">RIPETI REGISTRAZIONE</button>');
+      document.querySelector('#registration-restart').onclick = () => registrationView(studioToken);
+      return;
+    }
+    setTimeout(() => void pollRegistrationClaim(studioToken, claimToken), 8000);
+  }
+}
 function showError(message) {
   resetClientPresentation();
   app.innerHTML = `

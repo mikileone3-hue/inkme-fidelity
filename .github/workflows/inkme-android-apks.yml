@@ -13,7 +13,8 @@ on:
       - 'capacitor.config.json'
       - 'android/**'
       - 'native/studio/**'
-      - 'native/ios-client/**'
+      - 'native/ios-client/capacitor.config.json'
+      - 'native/ios-client/package.json'
       - 'package.json'
       - '.github/scripts/**'
   workflow_dispatch:
@@ -43,15 +44,17 @@ jobs:
           java-version: '21'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Save updated package lock
         run: |
-          if ! git diff --quiet -- package-lock.json; then
+          npm install --no-audit --no-fund
+          npm install --prefix native/ios-client --no-audit --no-fund
+
+      - name: Save updated package locks
+        run: |
+          if ! git diff --quiet -- package-lock.json native/ios-client/package-lock.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore: update lockfile for live updates"
+            git add package-lock.json native/ios-client/package-lock.json
+            git commit -m "chore: update package locks for live updates"
             git push origin HEAD:fix/studio-notifications-qr-onboarding-20270101
           fi
 

@@ -5,6 +5,7 @@ import { renderStudioRecords } from './studio-records-view.js';
 import { Html5Qrcode } from 'html5-qrcode';
 import { supabase } from './supabase.js';
 import { Capacitor } from '@capacitor/core';
+import { LiveUpdate } from '@capawesome/capacitor-live-update';
 import { PushNotifications } from '@capacitor/push-notifications';
 import './style.css';
 
@@ -20,6 +21,47 @@ let scanner = null;
 let studioPushListenersReady = false;
 let studioPushUserId = null;
 let studioPushState = 'unknown';
+
+const INKME_OTA_BASE_URL = 'https://raw.githubusercontent.com/mikileone3-hue/inkme-fidelity/ota';
+
+function initializeInkMeLiveUpdates(app) {
+  if (!Capacitor.isNativePlatform()) return;
+  void (async () => {
+    try {
+      await LiveUpdate.ready();
+    } catch (error) {
+      console.warn('Live Update non disponibile in questa versione nativa:', error);
+      return;
+    }
+    try {
+      const response = await fetch(`${INKME_OTA_BASE_URL}/${app}/latest.json?ts=${Date.now()}`, {
+        cache: 'no-store'
+      });
+      if (!response.ok) return;
+      const release = await response.json();
+      if (!release?.bundleId || !release?.url || !release?.checksum || !release?.signature) return;
+      const [{ bundleId: currentBundleId }, { bundleId: nextBundleId }, { bundleIds }] = await Promise.all([
+        LiveUpdate.getCurrentBundle(),
+        LiveUpdate.getNextBundle(),
+        LiveUpdate.getDownloadedBundles()
+      ]);
+      if (release.bundleId === currentBundleId || release.bundleId === nextBundleId) return;
+      if (!bundleIds.includes(release.bundleId)) {
+        await LiveUpdate.downloadBundle({
+          bundleId: release.bundleId,
+          url: release.url,
+          checksum: release.checksum,
+          signature: release.signature
+        });
+      }
+      await LiveUpdate.setNextBundle({ bundleId: release.bundleId });
+      console.info('Aggiornamento InkMe scaricato. Sarà applicato al prossimo avvio.');
+    } catch (error) {
+      console.warn('Controllo aggiornamenti InkMe non riuscito:', error);
+    }
+  })();
+}
+
 
 function shell(html) {
   $('#app').innerHTML = html;
@@ -1969,6 +2011,7 @@ supabase.auth.onAuthStateChange((event, session) => {
 });
 
 async function initApp() {
+  initializeInkMeLiveUpdates('studio');
   const params = new URLSearchParams(window.location.search);
   const token = params.get('card');
 

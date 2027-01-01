@@ -46,20 +46,14 @@ jobs:
 
       - name: Build Studio web assets
         env:
-          VITE_STUDIO_FCM_ENABLED: ${{ secrets.STUDIO_GOOGLE_SERVICES_JSON_BASE64 != '' }}
+          VITE_STUDIO_FCM_ENABLED: 'true'
         run: npx vite build --config vite.studio.config.js
 
-      - name: Add Studio Firebase config when available
-        env:
-          STUDIO_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.STUDIO_GOOGLE_SERVICES_JSON_BASE64 }}
+      - name: Confirm Studio Firebase config
         run: |
-          if [ -n "$STUDIO_GOOGLE_SERVICES_JSON_BASE64" ]; then
-            echo "$STUDIO_GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > native/studio/android/app/google-services.json
-            echo "STUDIO_FIREBASE_CONFIG=present" >> "$GITHUB_ENV"
-          else
-            echo "STUDIO_FIREBASE_CONFIG=missing" >> "$GITHUB_ENV"
-            echo "::warning::Studio APK will compile without FCM. Add STUDIO_GOOGLE_SERVICES_JSON_BASE64 repository secret to enable push notifications."
-          fi
+          test -f native/studio/android/app/google-services.json
+          grep -q '"package_name": "it.inkme.studio"' native/studio/android/app/google-services.json
+          echo "STUDIO_FIREBASE_CONFIG=present" >> "$GITHUB_ENV"
 
       - name: Sync Studio Capacitor
         run: npx cap sync android
@@ -87,7 +81,7 @@ jobs:
           cat > release/README.txt <<EOF
           InkMe Android debug package
           Studio Firebase configuration: ${STUDIO_FIREBASE_CONFIG}
-          Studio push notifications require STUDIO_GOOGLE_SERVICES_JSON_BASE64 GitHub secret.
+          Studio package: it.inkme.studio
           EOF
           cd release && zip -9 ../InkMe-Android-APKs.zip *.apk README.txt
 

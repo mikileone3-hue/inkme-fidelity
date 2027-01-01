@@ -3,7 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "vite --host 0.0.0.0", "build": "vite build", "preview": "vite preview --host 0.0.0.0"},
-  "dependencies": {"@supabase/supabase-js": "^2.49.1", "html5-qrcode": "^2.3.8", "qrcode": "^1.5.4"},
-  "devDependencies": {"vite": "^6.1.0"}
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:studio": "node --test tests/studio-*.test.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/push-notifications": "^9.0.3",
+    "@supabase/supabase-js": "^2.49.1",
+    "html5-qrcode": "^2.3.8",
+    "qrcode": "^1.5.4",
+    "@capacitor/app": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "vite": "^6.1.0"
+  }
 }

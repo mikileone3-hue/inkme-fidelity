@@ -277,6 +277,44 @@ function showMessage(message, type = 'error') {
   element.style.color = type === 'success' ? '#65b987' : '#e58a8a';
 }
 
+function studioPasswordRecoveryView() {
+  resetClientPresentation();
+  app.innerHTML = `
+    <header class="header"><div class="brand">!inkMe</div><div class="subtitle">RECUPERO PASSWORD STUDIO</div></header>
+    <main><section class="card">
+      <div class="eyebrow">SICUREZZA ACCOUNT</div>
+      <h1 class="customer-name">Imposta una nuova password</h1>
+      <form id="studio-recovery-form">
+        <label class="section"><div class="muted">NUOVA PASSWORD</div>
+          <input id="studio-recovery-password" type="password" minlength="8" autocomplete="new-password" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <label class="section"><div class="muted">CONFERMA PASSWORD</div>
+          <input id="studio-recovery-confirm" type="password" minlength="8" autocomplete="new-password" required style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <button class="primary" type="submit" style="width:100%;margin-top:20px;">AGGIORNA PASSWORD</button>
+      </form>
+      <p id="studio-recovery-message" class="muted" role="status"></p>
+    </section></main>`;
+  document.querySelector('#studio-recovery-form').onsubmit = async event => {
+    event.preventDefault();
+    const password = document.querySelector('#studio-recovery-password').value;
+    const confirmation = document.querySelector('#studio-recovery-confirm').value;
+    const button = event.currentTarget.querySelector('button');
+    const message = document.querySelector('#studio-recovery-message');
+    if (password !== confirmation) { message.textContent = 'Le password non coincidono.'; return; }
+    button.disabled = true; button.textContent = 'AGGIORNAMENTO...';
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      message.textContent = 'Link non valido o scaduto: ' + error.message;
+      button.disabled = false; button.textContent = 'AGGIORNA PASSWORD';
+      return;
+    }
+    message.textContent = 'Password Studio aggiornata. Puoi tornare a InkMe Studio e accedere.';
+    message.style.color = '#65b987';
+    event.currentTarget.remove();
+  };
+}
+
 function passwordRecoveryView(recoveryToken) {
   resetClientPresentation();
   if (!/^[0-9a-f]{64}$/i.test(recoveryToken || '')) {
@@ -1062,6 +1100,7 @@ function handleRegistrationUrl(rawUrl) {
       window.location.host
     ]);
     if (!allowedHosts.has(url.host) || !url.pathname.endsWith('/client.html')) return false;
+    if (url.searchParams.get('studioRecovery') === '1') { studioPasswordRecoveryView(); return true; }
     const recoveryToken = url.searchParams.get('recover');
     if (recoveryToken) { passwordRecoveryView(recoveryToken); return true; }
     const token = url.searchParams.get('join');

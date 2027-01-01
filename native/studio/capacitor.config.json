@@ -4,5 +4,15 @@
   "webDir": "../../dist-studio",
   "server": {
     "androidScheme": "https"
+  },
+  "plugins": {
+    "LiveUpdate": {
+      "autoBlockRolledBackBundles": true,
+      "autoDeleteBundles": true,
+      "autoUpdateStrategy": "none",
+      "httpTimeout": 60000,
+      "publicKey": "-----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt2ODvygkq7JgQBVnCpvxpK/QvGBs2aIaWoFA9EdEVbZMVwU7rRjx0puJ0rYMCflNFFj9SJrkfFTXIJ2rbyZR40HRJAnXwJz2ToXcJ9O++l0xOoTAcnoqv+C/Q4QI+H4TzhIfTwd9sBOEMoq0SsdPZC3RilYwGW7HjmeUNAOwo9wyU8OGbvh6NAUQ3zx/kLXjiSoySVbsHioZq8QHwo+DrZZJzYHsKiM/x1/NUMTZCqJ8Px11gr0ixcJgR+CAmPDKzUZwDRAPME3W/ZGisP/9A6Iyr4M4rpCSmty+kcZdKONglB+ZPmsq2Nrfnyt5dGNtuEZ2bGbXauapt5plWj0cHQIDAQAB-----END PUBLIC KEY-----",
+      "readyTimeout": 20000
+    }
   }
 }

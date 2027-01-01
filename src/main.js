@@ -23,6 +23,7 @@ let studioPushUserId = null;
 let studioPushState = 'unknown';
 
 const INKME_OTA_BASE_URL = 'https://raw.githubusercontent.com/mikileone3-hue/inkme-fidelity/ota';
+const INKME_PUBLIC_CLIENT_URL = 'https://inkme-fidelity-gpmy.netlify.app/client.html';
 
 function initializeInkMeLiveUpdates(app) {
   if (!Capacitor.isNativePlatform()) return;
@@ -183,7 +184,7 @@ function loginView(message = '') {
     const button = $('#forgotStudioPassword');
     button.disabled = true; button.textContent = 'Invio email...';
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + '/'
+      redirectTo: 'https://inkme-fidelity-gpmy.netlify.app/'
     });
     if (error) alert('Invio non riuscito: ' + error.message);
     else alert('Se l’indirizzo è registrato, riceverai un link per impostare una nuova password.');
@@ -951,7 +952,7 @@ modal.querySelector('#generateActivation').onclick = async () => {
       });
       if (error) throw error;
       if (!data?.success || !data?.recovery_token) throw new Error(data?.error || 'Generazione QR non riuscita.');
-      const recoveryUrl = `${window.location.origin}/client.html?recover=${encodeURIComponent(data.recovery_token)}`;
+      const recoveryUrl = `${INKME_PUBLIC_CLIENT_URL}?recover=${encodeURIComponent(data.recovery_token)}`;
       const image = await QRCode.toDataURL(recoveryUrl, { width: 280, margin: 1 });
       modal.querySelector('#passwordRecoveryResult')?.remove();
       const result = document.createElement('section');

@@ -152,3 +152,5 @@ jobs:
             release/InkMe-Studio-debug.apk
             release/InkMe-Client-debug.apk
           retention-days: 14
+
+# Trigger OTA rebuild for the latest Client first-access correction.

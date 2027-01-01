@@ -63,6 +63,12 @@ jobs:
         run: bash gradlew assembleDebug
         working-directory: native/studio/android
 
+      - name: Configure Client Firebase
+        run: |
+          cp native/studio/android/app/google-services.json android/app/google-services.json
+          grep -q '"package_name": "it.inkme.client"' android/app/google-services.json
+          echo "CLIENT_FIREBASE_CONFIG=present" >> "$GITHUB_ENV"
+
       - name: Build Client web assets
         run: npx vite build --config vite.ios-client.config.js --outDir dist-client
 
@@ -81,6 +87,7 @@ jobs:
           cat > release/README.txt <<EOF
           InkMe Android debug package
           Studio Firebase configuration: ${STUDIO_FIREBASE_CONFIG}
+          Client Firebase configuration: ${CLIENT_FIREBASE_CONFIG}
           Studio package: it.inkme.studio
           EOF
           cd release && zip -9 ../InkMe-Android-APKs.zip *.apk README.txt

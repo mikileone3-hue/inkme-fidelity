@@ -453,6 +453,9 @@ async function loadRegistrationPanel() {
             <button class="primary" data-registration-approve="${esc(request.id)}">APPROVA</button>
             <button class="secondary" data-registration-reject="${esc(request.id)}">RIFIUTA</button>
           ` : ''}
+          ${request.status === 'approved' && request.customer_id && !request.claimed_at && !request.has_claim_token ? `
+            <button class="secondary" data-registration-code="${esc(request.customer_id)}">CODICE PER VECCHIA RICHIESTA</button>
+          ` : ''}
 
         </div>
         <p class="muted" data-registration-result="${esc(request.id)}"></p>
@@ -476,6 +479,23 @@ async function loadRegistrationPanel() {
         await loadRegistrationPanel();
       };
     });
+    requestsHost.querySelectorAll('[data-registration-code]').forEach(button => {
+      button.onclick = async () => {
+        button.disabled = true;
+        const { data: result, error: invokeError } = await supabase.functions.invoke('inkme-client-auth', {
+          body: { action: 'generate_activation', customer_id: button.dataset.registrationCode }
+        });
+        if (invokeError || !result?.success) {
+          alert(invokeError?.message || result?.error || 'Generazione codice non riuscita.');
+          button.disabled = false;
+          return;
+        }
+        const target = button.closest('article')?.querySelector('[data-registration-result]');
+        if (target) target.textContent = `Codice per vecchia richiesta: ${result.code} · Scade: ${new Date(result.expires_at).toLocaleTimeString('it-IT')}.`;
+        button.disabled = false;
+      };
+    });
+
     requestsHost.querySelectorAll('[data-registration-reject]').forEach(button => {
       button.onclick = async () => {
         if (!confirm('Rifiutare questa richiesta?')) return;

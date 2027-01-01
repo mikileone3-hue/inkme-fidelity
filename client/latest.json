@@ -1,8 +1,8 @@
 {
   "app": "client",
-  "bundleId": "04a3ade00adad5014387b995e57b27a7ff21d848",
-  "url": "https://raw.githubusercontent.com/mikileone3-hue/inkme-fidelity/ota/client/04a3ade00adad5014387b995e57b27a7ff21d848.zip",
-  "checksum": "e10eeae33454502d0643259527c22e0cda785d6c5bcdcfe6f14b666766dc207d",
-  "signature": "qgekDWK0cwzdWgcEx5xVjmmq3xScDvddTKWETrJvw9fHfi0NYgzQXbAAf0EzN2/9U2bgEvr1pmQeT/KUdgeR8TtTZtNIHgIQp+S8/D5kRgwt39Md6eFhol/RA1hYOmC3my+f/bFbDlodqyyETxEJHa+b+zqujcTIg3xsz9rNx9nyXDc2UoI/nM7PLDyJgSH/9ElQQ0oPKhfPC0/89bUKHI0gEn8jDhMScYTZLVA/DaZMBsOe9jvhhycbtF+bKtLkFMbtMyRQjpvdLROcrxrbndOGKeFR3jn15D2e8gbkOQHx9/XAIUczfaSbNWiTPp9Di8YmhzueqQ+XYehvbE4u4A==",
-  "createdAt": "2027-01-01T14:47:30.102Z"
+  "bundleId": "03850ec5f8471e819fb1da4ca79e33c76f751eb9",
+  "url": "https://raw.githubusercontent.com/mikileone3-hue/inkme-fidelity/ota/client/03850ec5f8471e819fb1da4ca79e33c76f751eb9.zip",
+  "checksum": "dc8a26da872879ebb138451cc0be1281a02a649f6deaf1d538ac982b210b3417",
+  "signature": "AF7NQjZRY9eAWH9KrBsjPPm4sG4Zl9jI7pGRagfrqzfvHjOkkSwdhJStOfCuyg0PG7AG1F/bd2hP0+qWaOR839vXUmknzvZuhdc/rSYOGg28W+gP5qDyqhHcYBMk5uWTzak0jh/1ysR3nAinwghm9pUb5IcNfBAWO5ep2bT90G+MrSdMcDY/07YRdlzoaFHggOVU144Yj0aLo3no8A0BF/0uH4ok//HAMSGWtkrLcBVhgpMiKHLl26dAUQ4262CItf8d1KNOeUD1CjKXetBbq7balzU0eqH6sheEdiwvsjm3PD0LyS6jZyH8JiyXaNbKxxCnmQ/o0p20POdbhGC9SA==",
+  "createdAt": "2027-01-01T15:20:08.049Z"
 }

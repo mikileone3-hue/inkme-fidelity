@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { SignJWT, importPKCS8 } from "npm:jose@5.9.6";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -28,6 +29,79 @@ function randomClaimToken() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) =>
     b.toString(16).padStart(2, "0")
   ).join("");
+}
+
+async function notifyStudioOfRegistration(admin: ReturnType<typeof createClient>, studioId: string, fullName: string) {
+  try {
+    const projectId = Deno.env.get("FIREBASE_PROJECT_ID");
+    const clientEmail = Deno.env.get("FIREBASE_CLIENT_EMAIL");
+    const privateKeyValue = Deno.env.get("FIREBASE_PRIVATE_KEY");
+    if (!projectId || !clientEmail || !privateKeyValue) return;
+
+    const { data: studio } = await admin.from("studios")
+      .select("owner_id").eq("id", studioId).maybeSingle();
+    if (!studio?.owner_id) return;
+
+    const { data: devices } = await admin.from("device_tokens")
+      .select("token").eq("user_id", studio.owner_id).eq("platform", "android");
+    const tokens = (devices || []).map((device) => device.token)
+      .filter((token): token is string => typeof token === "string" && token.length > 0);
+    if (!tokens.length) return;
+
+    const privateKey = privateKeyValue.replace(/\\n/g, "\n");
+    const key = await importPKCS8(privateKey, "RS256");
+    const now = Math.floor(Date.now() / 1000);
+    const assertion = await new SignJWT({
+      scope: "https://www.googleapis.com/auth/firebase.messaging",
+    })
+      .setProtectedHeader({ alg: "RS256", typ: "JWT" })
+      .setIssuer(clientEmail)
+      .setSubject(clientEmail)
+      .setAudience("https://oauth2.googleapis.com/token")
+      .setIssuedAt(now)
+      .setExpirationTime(now + 3600)
+      .sign(key);
+
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion,
+      }),
+    });
+    const tokenData = await tokenResponse.json();
+    if (!tokenResponse.ok || !tokenData.access_token) {
+      console.error("Studio registration push: token FCM non ottenuto.");
+      return;
+    }
+
+    await Promise.all(tokens.map(async (deviceToken) => {
+      const result = await fetch(
+        `https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${tokenData.access_token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: {
+              token: deviceToken,
+              notification: {
+                title: "Nuova richiesta cliente",
+                body: `${fullName} vuole registrarsi al tuo studio.`,
+              },
+              android: { notification: { channel_id: "inkme_studio" } },
+            },
+          }),
+        },
+      );
+      if (!result.ok) console.error("Studio registration push non accettata da FCM.");
+    }));
+  } catch (error) {
+    console.error("Invio push registrazione Studio non riuscito:", error);
+  }
 }
 
 Deno.serve(async (req) => {
@@ -86,6 +160,9 @@ Deno.serve(async (req) => {
       }
       if (!created?.success || !created?.request_id) {
         return response({ error: "Non è stato possibile inviare la richiesta." }, 500);
+      }
+      if (!created.duplicate) {
+        await notifyStudioOfRegistration(admin, studio.id, fullName);
       }
       return response({
         success: true,

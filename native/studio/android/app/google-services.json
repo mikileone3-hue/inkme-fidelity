@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "9776308203",
+    "project_id": "inkme-fidelity",
+    "storage_bucket": "inkme-fidelity.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:9776308203:android:7d9c43df0314f5fd2c83ae",
+        "android_client_info": {
+          "package_name": "it.inkme.client"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDimRvZPjTKT2EpdDMmcmg7ig_sbfTs4g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:9776308203:android:cf236e50f264251e2c83ae",
+        "android_client_info": {
+          "package_name": "it.inkme.studio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDimRvZPjTKT2EpdDMmcmg7ig_sbfTs4g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

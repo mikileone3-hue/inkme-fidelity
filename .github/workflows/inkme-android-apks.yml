@@ -64,7 +64,7 @@ jobs:
         working-directory: native/studio
 
       - name: Build Studio APK
-        run: ./gradlew assembleDebug
+        run: bash gradlew assembleDebug
         working-directory: native/studio/android
 
       - name: Build Client web assets

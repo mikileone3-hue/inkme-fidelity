@@ -4,6 +4,8 @@ import { renderStudioRecords } from './studio-records-view.js';
 ﻿import QRCode from 'qrcode';
 import { Html5Qrcode } from 'html5-qrcode';
 import { supabase } from './supabase.js';
+import { Capacitor } from '@capacitor/core';
+import { PushNotifications } from '@capacitor/push-notifications';
 import './style.css';
 
 const $ = s => document.querySelector(s);
@@ -15,9 +17,79 @@ let studioId = null;
 let db = { clients: [], archivedClients: [], rewards: [], appointments: [] };
 let page = 'home';
 let scanner = null;
+let studioPushListenersReady = false;
+let studioPushUserId = null;
+let studioPushState = 'unknown';
 
 function shell(html) {
   $('#app').innerHTML = html;
+}
+
+function setStudioPushStatus(message) {
+  const target = $('#studioPushPermissionStatus');
+  if (target) target.textContent = message;
+}
+
+async function registerStudioPushNotifications(userId) {
+  if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== 'android' || !userId) {
+    studioPushState = 'unavailable';
+    return false;
+  }
+  studioPushUserId = userId;
+  setStudioPushStatus('Verifica autorizzazione notifiche...');
+  try {
+    let permission = await PushNotifications.checkPermissions();
+    if (permission.receive !== 'granted') permission = await PushNotifications.requestPermissions();
+    if (permission.receive !== 'granted') {
+      studioPushState = permission.receive || 'denied';
+      setStudioPushStatus('Permesso non concesso. Abilita le notifiche da Impostazioni Android → App → InkMe Studio → Notifiche.');
+      return false;
+    }
+    if (!studioPushListenersReady) {
+      await PushNotifications.createChannel({
+        id: 'inkme_studio',
+        name: 'InkMe Studio',
+        description: 'Notifiche operative di InkMe Studio',
+        importance: 5,
+        visibility: 1
+      });
+      await PushNotifications.addListener('registration', async token => {
+        const currentUserId = studioPushUserId;
+        if (!currentUserId || !token?.value) return;
+        const { error } = await supabase.from('device_tokens').upsert({
+          user_id: currentUserId,
+          token: token.value,
+          platform: 'android',
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id,token' });
+        if (error) {
+          console.error('Salvataggio token push Studio non riuscito:', error);
+          setStudioPushStatus('Permesso attivo, ma registrazione del dispositivo non riuscita.');
+          return;
+        }
+        studioPushState = 'registered';
+        setStudioPushStatus('Notifiche autorizzate e dispositivo registrato.');
+      });
+      await PushNotifications.addListener('registrationError', error => {
+        console.error('Registrazione push Studio non riuscita:', error);
+        studioPushState = 'error';
+        setStudioPushStatus('Registrazione push non riuscita. Verifica Firebase.');
+      });
+      await PushNotifications.addListener('pushNotificationReceived', notification => {
+        console.info('Notifica ricevuta da InkMe Studio:', notification);
+      });
+      studioPushListenersReady = true;
+    }
+    await PushNotifications.register();
+    studioPushState = 'granted';
+    setStudioPushStatus('Autorizzazione concessa. Registrazione del dispositivo in corso...');
+    return true;
+  } catch (error) {
+    console.error('Inizializzazione notifiche Studio non riuscita:', error);
+    studioPushState = 'error';
+    setStudioPushStatus('Notifiche non configurate: verifica Firebase e google-services.json.');
+    return false;
+  }
 }
 
 function loginView(message = '') {
@@ -81,6 +153,7 @@ async function startApp() {
   }
 
   studioId = studio.id;
+  void registerStudioPushNotifications(user.id);
   await loadData();
   render();
 }
@@ -374,15 +447,13 @@ async function loadRegistrationPanel() {
       <article class="reward" style="margin-top:10px;">
         <b>${esc(request.full_name)}</b>
         <div class="muted">${esc(request.phone)} · ${new Date(request.created_at).toLocaleString('it-IT')}</div>
-        <div class="muted">Stato: ${request.status === 'pending' ? 'In attesa' : request.status === 'approved' ? 'Approvata' : 'Rifiutata'}</div>
+        <div class="muted">Stato: ${request.status === 'pending' ? 'In attesa' : request.status === 'approved' ? (request.claimed_at ? 'Account attivato' : 'Approvata · in attesa del cliente') : 'Rifiutata'}</div>
         <div class="formgrid" style="margin-top:8px;">
           ${request.status === 'pending' ? `
             <button class="primary" data-registration-approve="${esc(request.id)}">APPROVA</button>
             <button class="secondary" data-registration-reject="${esc(request.id)}">RIFIUTA</button>
           ` : ''}
-          ${request.status === 'approved' && request.customer_id ? `
-            <button class="secondary" data-registration-code="${esc(request.customer_id)}">GENERA CODICE ACCESSO</button>
-          ` : ''}
+
         </div>
         <p class="muted" data-registration-result="${esc(request.id)}"></p>
       </article>`).join('') : '<p class="muted">Nessuna richiesta ricevuta.</p>';
@@ -420,22 +491,7 @@ async function loadRegistrationPanel() {
         await loadRegistrationPanel();
       };
     });
-    requestsHost.querySelectorAll('[data-registration-code]').forEach(button => {
-      button.onclick = async () => {
-        button.disabled = true;
-        const { data: result, error: invokeError } = await supabase.functions.invoke('inkme-client-auth', {
-          body: { action: 'generate_activation', customer_id: button.dataset.registrationCode }
-        });
-        if (invokeError || !result?.success) {
-          alert(invokeError?.message || result?.error || 'Generazione codice non riuscita.');
-          button.disabled = false;
-          return;
-        }
-        const target = button.closest('article')?.querySelector('[data-registration-result]');
-        if (target) target.textContent = `Codice: ${result.code} · Scade: ${new Date(result.expires_at).toLocaleTimeString('it-IT')}. Comunicalo al cliente.`;
-        button.disabled = false;
-      };
-    });
+
   } catch (error) {
     qrHost.textContent = error.message || 'QR non disponibile.';
     requestsHost.textContent = 'Impossibile caricare le richieste.';
@@ -1577,6 +1633,13 @@ async function notificationsView() {
         <p>Gestisci automazioni e messaggi per i tuoi clienti.</p>
       </div>
 
+      <section class="panel" id="studioPushPermissionPanel">
+        <div class="eyebrow">DISPOSITIVO</div>
+        <h2>Notifiche su questo telefono</h2>
+        <p class="muted" id="studioPushPermissionStatus">Verifica autorizzazione notifiche...</p>
+        <button class="secondary" id="enableStudioPush" type="button">ATTIVA NOTIFICHE</button>
+      </section>
+
       <section class="panel service-communication">
         <div class="eyebrow">COMUNICAZIONE DI SERVIZIO</div>
         <h2>Nuova comunicazione</h2>
@@ -1663,6 +1726,24 @@ async function notificationsView() {
       </section>
     </div>
   `;
+
+  const enablePushButton = $('#enableStudioPush');
+  enablePushButton.onclick = async () => {
+    enablePushButton.disabled = true;
+    await registerStudioPushNotifications(studioPushUserId);
+    enablePushButton.disabled = false;
+  };
+  if (studioPushState === 'registered') {
+    setStudioPushStatus('Notifiche autorizzate e dispositivo registrato.');
+  } else if (studioPushState === 'denied' || studioPushState === 'prompt') {
+    setStudioPushStatus('Abilita le notifiche da Impostazioni Android → App → InkMe Studio → Notifiche.');
+  } else if (studioPushState === 'error') {
+    setStudioPushStatus('Registrazione push non riuscita. Verifica Firebase e google-services.json.');
+  } else if (Capacitor.isNativePlatform()) {
+    setStudioPushStatus('Verifica autorizzazione notifiche...');
+  } else {
+    setStudioPushStatus('Le notifiche push sono disponibili nell’app Android.');
+  }
 
   setupServiceCommunication();
   void loadNotificationHistory();

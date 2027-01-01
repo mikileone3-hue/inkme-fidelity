@@ -184,7 +184,7 @@ function loginView(message = '') {
     const button = $('#forgotStudioPassword');
     button.disabled = true; button.textContent = 'Invio email...';
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: 'https://inkme-fidelity-gpmy.netlify.app/'
+      redirectTo: 'https://inkme-fidelity-gpmy.netlify.app/client.html?studioRecovery=1'
     });
     if (error) alert('Invio non riuscito: ' + error.message);
     else alert('Se l’indirizzo è registrato, riceverai un link per impostare una nuova password.');

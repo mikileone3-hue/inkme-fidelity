@@ -35,6 +35,11 @@ async function registerStudioPushNotifications(userId) {
     studioPushState = 'unavailable';
     return false;
   }
+  if (import.meta.env.VITE_STUDIO_FCM_ENABLED !== 'true') {
+    studioPushState = 'unavailable';
+    setStudioPushStatus('Notifiche non attivabili: configurazione Firebase Android mancante per InkMe Studio.');
+    return false;
+  }
   studioPushUserId = userId;
   setStudioPushStatus('Verifica autorizzazione notifiche...');
   try {

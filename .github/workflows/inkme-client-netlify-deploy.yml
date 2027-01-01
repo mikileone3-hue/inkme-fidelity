@@ -1,9 +1,7 @@
 name: InkMe Client Netlify production deploy
 
 on:
-  push:
-    branches:
-      - fix/studio-notifications-qr-onboarding-20270101
+  workflow_dispatch:
 
 permissions:
   contents: read

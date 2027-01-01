@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - recovery/inkme-local-20261231
+      - fix/studio-notifications-qr-onboarding-20270101
   workflow_dispatch:
 
 permissions:

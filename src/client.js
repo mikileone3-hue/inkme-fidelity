@@ -277,6 +277,58 @@ function showMessage(message, type = 'error') {
   element.style.color = type === 'success' ? '#65b987' : '#e58a8a';
 }
 
+function passwordRecoveryView(recoveryToken) {
+  resetClientPresentation();
+  if (!/^[0-9a-f]{64}$/i.test(recoveryToken || '')) {
+    app.innerHTML = '<main class="card"><h1>QR non valido</h1><p class="muted">Richiedi allo Studio un nuovo QR di recupero.</p></main>';
+    return;
+  }
+  app.innerHTML = `
+    <header class="header"><div class="brand">!inkMe</div><div class="subtitle">RECUPERO PASSWORD</div></header>
+    <main><section class="card">
+      <div class="eyebrow">RECUPERO ACCOUNT</div>
+      <h1 class="customer-name">Crea una nuova password</h1>
+      <p class="muted">Il QR è temporaneo e può essere utilizzato una sola volta.</p>
+      <form id="recovery-form">
+        <label class="section"><div class="muted">NUOVA PASSWORD</div>
+          <input id="recovery-password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="Almeno 8 caratteri" style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <label class="section"><div class="muted">CONFERMA PASSWORD</div>
+          <input id="recovery-confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="Ripeti la password" style="width:100%;padding:14px;margin-top:8px;border-radius:8px;">
+        </label>
+        <button class="primary" id="recovery-submit" type="submit" style="width:100%;margin-top:20px;">AGGIORNA PASSWORD</button>
+      </form>
+      <p id="recovery-message" class="muted" role="status" aria-live="polite"></p>
+    </section></main>
+    <footer class="footer">!inkMe · TATTOO LOYALTY CLUB</footer>`;
+  document.querySelector('#recovery-form').onsubmit = async event => {
+    event.preventDefault();
+    const password = document.querySelector('#recovery-password').value;
+    const confirmPassword = document.querySelector('#recovery-confirm').value;
+    const button = document.querySelector('#recovery-submit');
+    const message = document.querySelector('#recovery-message');
+    if (password !== confirmPassword) { message.textContent = 'Le password non coincidono.'; return; }
+    button.disabled = true; button.textContent = 'AGGIORNAMENTO...';
+    try {
+      const { data, error } = await supabase.functions.invoke('inkme-client-password-recovery', {
+        body: { action: 'claim', recovery_token: recoveryToken, password }
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || 'Recupero non riuscito.');
+      message.textContent = 'Password aggiornata. Ora puoi accedere a InkMe con la nuova password.';
+      message.style.color = '#65b987';
+      document.querySelector('#recovery-form').remove();
+      const back = document.createElement('button');
+      back.className = 'secondary'; back.textContent = 'TORNA AL LOGIN'; back.style.width = '100%';
+      back.onclick = () => { history.replaceState({}, '', '/client.html'); authView('login'); };
+      message.after(back);
+    } catch (error) {
+      message.textContent = error.message || 'QR scaduto o non valido. Rivolgiti allo Studio.';
+      button.disabled = false; button.textContent = 'AGGIORNA PASSWORD';
+    }
+  };
+}
+
 function authView(mode = 'login') {
   resetClientPresentation();
   const activation = mode === 'activate';
@@ -344,6 +396,7 @@ function authView(mode = 'login') {
 
         <p id="auth-message" class="muted" style="margin-top:16px;"></p>
 
+        <p class="muted" style="text-align:center;margin:14px 0 4px;">Hai dimenticato la password? Chiedi allo Studio un QR di recupero.</p>
         <button class="secondary" id="switch-mode"
           style="width:100%;margin-top:12px;">
           Primo accesso? Registrati con QR dello Studio
@@ -1009,6 +1062,8 @@ function handleRegistrationUrl(rawUrl) {
       window.location.host
     ]);
     if (!allowedHosts.has(url.host) || !url.pathname.endsWith('/client.html')) return false;
+    const recoveryToken = url.searchParams.get('recover');
+    if (recoveryToken) { passwordRecoveryView(recoveryToken); return true; }
     const token = url.searchParams.get('join');
     if (!token) return false;
     registrationView(token);

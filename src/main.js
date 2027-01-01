@@ -154,6 +154,7 @@ function loginView(message = '') {
           <input name="password" type="password" required autocomplete="current-password">
         </label>
         <button class="primary">Accedi</button>
+        <button class="secondary" id="forgotStudioPassword" type="button" style="width:100%;margin-top:10px;">Password dimenticata?</button>
       </form>
     </main>
   `);
@@ -174,8 +175,54 @@ function loginView(message = '') {
       loginView('Accesso non riuscito: ' + error.message);
       return;
     }
-
     await startApp();
+  };
+  $('#forgotStudioPassword').onclick = async () => {
+    const email = $('#loginForm').elements.email.value.trim();
+    if (!email) { alert('Inserisci prima la tua email.'); return; }
+    const button = $('#forgotStudioPassword');
+    button.disabled = true; button.textContent = 'Invio email...';
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + '/'
+    });
+    if (error) alert('Invio non riuscito: ' + error.message);
+    else alert('Se l’indirizzo è registrato, riceverai un link per impostare una nuova password.');
+    button.disabled = false; button.textContent = 'Password dimenticata?';
+  };
+}
+
+function studioPasswordRecoveryView() {
+  shell(`
+    <main class="pagehead">
+      <div class="eyebrow">!inkMe · SICUREZZA ACCOUNT</div>
+      <h1>Nuova password</h1>
+      <p>Imposta una nuova password per InkMe Studio.</p>
+      <form id="studioRecoveryForm" class="panel">
+        <label>Nuova password
+          <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+        </label>
+        <label>Conferma password
+          <input name="confirm" type="password" minlength="8" autocomplete="new-password" required>
+        </label>
+        <button class="primary">Aggiorna password</button>
+      </form>
+      <p id="studioRecoveryStatus" class="muted"></p>
+    </main>`);
+  $('#studioRecoveryForm').onsubmit = async e => {
+    e.preventDefault();
+    const form = e.target, values = new FormData(form);
+    const password = values.get('password'), confirmPassword = values.get('confirm');
+    const status = $('#studioRecoveryStatus'), button = form.querySelector('button');
+    if (password !== confirmPassword) { status.textContent = 'Le password non coincidono.'; return; }
+    button.disabled = true; button.textContent = 'Aggiornamento...';
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      status.textContent = 'Aggiornamento non riuscito: ' + error.message;
+      button.disabled = false; button.textContent = 'Aggiorna password';
+      return;
+    }
+    status.textContent = 'Password aggiornata. Accedi con la nuova password.';
+    setTimeout(() => { void supabase.auth.signOut(); loginView(); }, 1200);
   };
 }
 
@@ -723,6 +770,10 @@ async function clientDetail(id) {
   style="margin-top:8px;width:100%;">
   Genera codice di attivazione
 </button>
+<button class="secondary" id="generatePasswordRecovery"
+  style="margin-top:8px;width:100%;">
+  Genera QR recupero password
+</button>
         </div>
 
         <div class="formgrid client-detail-actions">
@@ -891,6 +942,37 @@ modal.querySelector('#generateActivation').onclick = async () => {
       button.textContent = 'Genera codice di attivazione';
     }
   };
+  modal.querySelector('#generatePasswordRecovery').onclick = async () => {
+    const button = modal.querySelector('#generatePasswordRecovery');
+    button.disabled = true; button.textContent = 'Generazione QR...';
+    try {
+      const { data, error } = await supabase.functions.invoke('inkme-client-password-recovery', {
+        body: { action: 'create', customer_id: c.id }
+      });
+      if (error) throw error;
+      if (!data?.success || !data?.recovery_token) throw new Error(data?.error || 'Generazione QR non riuscita.');
+      const recoveryUrl = `${window.location.origin}/client.html?recover=${encodeURIComponent(data.recovery_token)}`;
+      const image = await QRCode.toDataURL(recoveryUrl, { width: 280, margin: 1 });
+      modal.querySelector('#passwordRecoveryResult')?.remove();
+      const result = document.createElement('section');
+      result.id = 'passwordRecoveryResult';
+      result.style.cssText = 'margin-top:18px;padding:18px;background:#171717;border:1px solid #a83232;border-radius:12px;text-align:center;';
+      const heading = document.createElement('h3'); heading.textContent = 'QR RECUPERO PASSWORD';
+      const qrImage = document.createElement('img'); qrImage.src = image; qrImage.alt = 'QR recupero password'; qrImage.style.cssText = 'display:block;width:220px;max-width:100%;margin:12px auto;background:#fff;padding:8px;border-radius:8px;';
+      const expiry = document.createElement('p'); expiry.className = 'muted'; expiry.textContent = 'Valido 15 minuti · utilizzabile una sola volta';
+      const copy = document.createElement('button'); copy.className = 'secondary'; copy.textContent = 'Copia link recupero'; copy.style.width = '100%';
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(recoveryUrl); copy.textContent = 'Link copiato'; } catch { prompt('Copia il link di recupero:', recoveryUrl); } };
+      result.append(heading, qrImage, expiry, copy);
+      const actions = modal.querySelector('.client-detail-actions');
+      if (actions) actions.before(result); else modal.querySelector('.client-detail').append(result);
+      button.textContent = 'Genera nuovo QR';
+      button.disabled = false;
+    } catch (error) {
+      alert(error.message || 'Recupero non riuscito.');
+      button.disabled = false; button.textContent = 'Genera QR recupero password';
+    }
+  };
+
   const savePreferences = async () => {
     serviceInput.disabled = true;
     marketingInput.disabled = true;
@@ -2004,6 +2086,10 @@ async function notificationsView() {
   await loadTemplate();
 }
 supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    studioPasswordRecoveryView();
+    return;
+  }
   if (event === 'SIGNED_OUT') {
     studioId = null;
     loginView();

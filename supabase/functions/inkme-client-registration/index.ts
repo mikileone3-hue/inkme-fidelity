@@ -209,7 +209,7 @@ Deno.serve(async (req) => {
         .select("id,full_name,phone,status,customer_id,created_at,reviewed_at,claimed_at,claim_token_hash")
         .eq("studio_id", studioId).order("created_at", { ascending: false }).limit(100);
       if (error) return response({ error: "Caricamento richieste non riuscito" }, 500);
-      return response({ success: true, requests: (data || []).map((request) => ({ ...request, has_claim_token: Boolean(request.claim_token_hash) })) });
+      return response({ success: true, requests: (data || []).map(({ claim_token_hash, ...request }) => ({ ...request, has_claim_token: Boolean(claim_token_hash) })) });
     }
 
     if (action === "approve") {

@@ -346,9 +346,7 @@ function authView(mode = 'login') {
 
         <button class="secondary" id="switch-mode"
           style="width:100%;margin-top:12px;">
-          ${activation
-            ? 'Hai già attivato il tuo account? Accedi'
-            : 'Primo accesso? Attiva il tuo account'}
+          Primo accesso? Registrati con QR dello Studio
         </button>
       </section>
     </main>
@@ -369,7 +367,7 @@ function authView(mode = 'login') {
   };
 
   document.querySelector('#switch-mode').onclick = () => {
-    authView(activation ? 'login' : 'activate');
+    showMessage('Per il primo accesso non serve un codice: scansiona il QR di registrazione fornito dallo Studio con la fotocamera del telefono.', 'success');
   };
 
   document.querySelector('#auth-form').onsubmit = async event => {

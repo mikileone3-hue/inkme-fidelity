@@ -1,7 +1,9 @@
 name: InkMe Client Netlify production deploy
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - fix/studio-notifications-qr-onboarding-20270101
 
 permissions:
   contents: read
@@ -13,23 +15,21 @@ concurrency:
 env:
   VITE_SUPABASE_URL: https://efaeuygazfcqkjjppdon.supabase.co
   VITE_SUPABASE_ANON_KEY: sb_publishable_QA3iLZpIGCRJ-byTaWX5Ig_DMCA3-QC
+  NETLIFY_SITE_ID: 70ca23b2-7779-4b11-8dab-6b5d95ae1747
 
 jobs:
   deploy-client:
-    if: github.ref == 'refs/heads/recovery/inkme-local-20261231'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout recovery branch
+      - name: Checkout approved Client branch
         uses: actions/checkout@v4
         with:
-          ref: recovery/inkme-local-20261231
-      - name: Validate Netlify secrets
+          ref: ${{ github.sha }}
+      - name: Validate Netlify authentication
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
           test -n "$NETLIFY_AUTH_TOKEN" || (echo "Missing NETLIFY_AUTH_TOKEN repository secret" && exit 1)
-          test -n "$NETLIFY_SITE_ID" || (echo "Missing NETLIFY_SITE_ID repository secret" && exit 1)
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -39,8 +39,7 @@ jobs:
         run: npm ci
       - name: Build Client-only web bundle
         run: npx vite build --config vite.ios-client.config.js
-      - name: Deploy Client to Netlify production
+      - name: Deploy Client to the approved Netlify production site
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: npx --yes netlify-cli deploy --prod --dir=dist-ios-client --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN"

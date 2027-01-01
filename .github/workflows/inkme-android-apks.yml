@@ -60,7 +60,8 @@ jobs:
           fi
 
       - name: Sync Studio Capacitor
-        run: npx cap sync android --config native/studio/capacitor.config.json
+        run: npx cap sync android
+        working-directory: native/studio
 
       - name: Build Studio APK
         run: ./gradlew assembleDebug

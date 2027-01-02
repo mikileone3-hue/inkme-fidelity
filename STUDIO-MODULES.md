@@ -22,15 +22,16 @@ flussi verificati sul dispositivo.
 
 ## Agenda
 
-`supabase/migrations/20261229090000_studio_agenda_details.sql` è la proposta
-locale precedente. Aggiunge durata, note e identificativo/nome progetto.
-Prima dell’eventuale applicazione verificare compatibilità di tipi, stati,
-vincoli e altri chiamanti con lo schema effettivo. Il controllo della migrazione
-accetta le scritture precedenti senza durata. Per gli appuntamenti senza
-durata, il controllo assume prudenzialmente 24 ore. Gli aggiornamenti che non
-modificano la pianificazione non rivalutano le sovrapposizioni storiche.
+La UI Studio usa la tabella `appointments` esistente. La migrazione remota
+aggiunge `duration_minutes`, `notes`, `project_id` e `project_name`.
+Il trigger impedisce sovrapposizioni tra sedute confermate, serializza i
+controlli per Studio e verifica che il cliente appartenga allo Studio.
+Gli appuntamenti storici senza durata restano compatibili; per il controllo
+delle sovrapposizioni sono trattati prudenzialmente come occupazioni di
+24 ore. Gli aggiornamenti che non modificano la pianificazione non rivalutano
+gli incroci storici.
 
-## Contratto di persistenza da completare
+## Contratto di persistenza attivo
 
 Le letture previste sono `studio_billing_accounts`, `studio_payment_entries`,
 `studio_consent_templates` e `studio_consents`. Il frontend si aspetta
@@ -46,12 +47,14 @@ Le operazioni applicative disponibili sul backend sono
 - `inkme_studio_save_consent_template`
 - `inkme_studio_sign_consent`
 
-Le firme degli argomenti sono in `src/studio-records.js`. Queste operazioni sono definite nella migrazione di sicurezza indicata sopra,
-e sono state create sul backend remoto. Il contratto applica gestione atomica
-del residuo e degli identificativi di operazione, rettifiche non distruttive e
-versioni dei documenti conservate integralmente. Le letture sono limitate al
-proprietario dello Studio; le scritture passano da RPC che verificano il
-proprietario e l'appuntamento. Le bozze in `supabase/drafts/` restano documenti storici non applicabili:
+Le firme degli argomenti sono in `src/studio-records.js`. Le operazioni sono
+presenti sul backend remoto. Il contratto applica gestione atomica del residuo
+e degli identificativi di operazione, rettifiche non distruttive e versioni dei
+documenti conservate integralmente. Le letture sono limitate al proprietario
+dello Studio; le scritture passano da RPC che verificano il proprietario e
+l'appuntamento. Le migrazioni precedenti con timestamp 20261229 e 20261231
+sono proposte storiche; la versione applicata e tracciata per il backend è
+quella con timestamp 20270102. Le bozze in `supabase/drafts/` restano documenti storici non applicabili:
 entrambe interrompono intenzionalmente l’esecuzione. Usare come base di
 revisione le migrazioni versionate, non le bozze.
 Non applicare la sola migrazione Agenda

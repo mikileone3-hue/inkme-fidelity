@@ -3,12 +3,54 @@ import { supabase } from './supabase.js';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
+import { LiveUpdate } from '@capawesome/capacitor-live-update';
 const app = document.querySelector('#client-app');
 let pushListenersRegistered = false;
 let clientLoadVersion = 0;
 let activeClientUserId = null;
 let activeIntro = null;
 const completedIntros = new Set();
+
+const INKME_OTA_BASE_URL = 'https://raw.githubusercontent.com/mikileone3-hue/inkme-fidelity/ota';
+
+function initializeInkMeLiveUpdates(app) {
+  if (!Capacitor.isNativePlatform()) return;
+  void (async () => {
+    try {
+      await LiveUpdate.ready();
+    } catch (error) {
+      console.warn('Live Update non disponibile in questa versione nativa:', error);
+      return;
+    }
+    try {
+      const response = await fetch(`${INKME_OTA_BASE_URL}/${app}/latest.json?ts=${Date.now()}`, {
+        cache: 'no-store'
+      });
+      if (!response.ok) return;
+      const release = await response.json();
+      if (!release?.bundleId || !release?.url || !release?.checksum || !release?.signature) return;
+      const [{ bundleId: currentBundleId }, { bundleId: nextBundleId }, { bundleIds }] = await Promise.all([
+        LiveUpdate.getCurrentBundle(),
+        LiveUpdate.getNextBundle(),
+        LiveUpdate.getDownloadedBundles()
+      ]);
+      if (release.bundleId === currentBundleId || release.bundleId === nextBundleId) return;
+      if (!bundleIds.includes(release.bundleId)) {
+        await LiveUpdate.downloadBundle({
+          bundleId: release.bundleId,
+          url: release.url,
+          checksum: release.checksum,
+          signature: release.signature
+        });
+      }
+      await LiveUpdate.setNextBundle({ bundleId: release.bundleId });
+      console.info('Aggiornamento InkMe scaricato. Sarà applicato al prossimo avvio.');
+    } catch (error) {
+      console.warn('Controllo aggiornamenti InkMe non riuscito:', error);
+    }
+  })();
+}
+
 const introSteps = [
   {
     title: 'Benvenuto in InkMe',
@@ -393,12 +435,9 @@ function authView(mode = 'login') {
         <p id="auth-message" class="muted" style="margin-top:16px;"></p>
 
         <p class="muted" style="text-align:center;margin:14px 0 4px;">Hai dimenticato la password? Chiedi allo Studio un QR di recupero.</p>
-
         <button class="secondary" id="switch-mode"
           style="width:100%;margin-top:12px;">
-          ${activation
-            ? 'Hai già attivato il tuo account? Accedi'
-            : 'Primo accesso? Attiva il tuo account'}
+          Primo accesso? Registrati con QR dello Studio
         </button>
       </section>
     </main>
@@ -419,7 +458,7 @@ function authView(mode = 'login') {
   };
 
   document.querySelector('#switch-mode').onclick = () => {
-    authView(activation ? 'login' : 'activate');
+    showMessage('Per il primo accesso non serve un codice: scansiona il QR di registrazione fornito dallo Studio con la fotocamera del telefono.', 'success');
   };
 
   document.querySelector('#auth-form').onsubmit = async event => {
@@ -1074,6 +1113,7 @@ function handleRegistrationUrl(rawUrl) {
 }
 
 async function bootstrapClient() {
+  initializeInkMeLiveUpdates('client');
   let openedFromRegistrationLink = handleRegistrationUrl(window.location.href);
 
   if (Capacitor.isNativePlatform()) {

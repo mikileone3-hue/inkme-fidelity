@@ -1,2 +1,1062 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{font-family:Manrope,system-ui,sans-serif;color:#f5f2ed;background:#101010;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#30200f 0,transparent 34%),#101010;min-height:100vh;padding-bottom:90px}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ffffff16;position:sticky;top:0;background:#101010ed;backdrop-filter:blur(16px);z-index:5}.brand{display:flex;align-items:center;gap:11px}.mark{font-size:28px;color:#ff9b35}.brand b{font-size:12px;letter-spacing:2px}.brand small,.eyebrow,.muted,small{display:block;color:#9d9890;font-size:10px;letter-spacing:1px}.switch,.textbtn{background:transparent;border:1px solid #5a4835;color:#ffb15e;border-radius:20px;padding:9px 12px;font-size:10px;letter-spacing:1px}main{max-width:680px;margin:auto;padding:20px}.hero{padding:27px 22px 22px;border:1px solid #66431f;border-radius:22px;background:linear-gradient(140deg,#2c1d11,#171513 65%);position:relative;overflow:hidden}.hero:after{content:'✳';position:absolute;right:-20px;top:-35px;font-size:190px;color:#ffffff08}.eyebrow{color:#d58b43;font-family:'DM Mono',monospace}.hero h1,.pagehead h1,.memberhero h1{font-size:38px;line-height:1.04;margin:16px 0 10px;letter-spacing:-2px}.hero em,.pagehead em,.memberhero em{color:#f4a34c;font-style:normal}.hero p,.pagehead p{font-size:13px;color:#aaa49c;max-width:390px;line-height:1.6}.stats{display:flex;gap:0;margin-top:27px;border-top:1px solid #ffffff20;padding-top:18px}.stats div{flex:1}.stats b{font-size:24px;display:block}.stats small{font-size:9px;margin-top:3px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:27px 0 12px}.sectionhead h2,.panel h2{font-size:16px;margin:0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:112px;text-align:left;background:#1a1917;border:1px solid #39322a;border-radius:15px;padding:15px;color:#f5f2ed;font-size:22px}.tile b,.tile small{display:block}.tile b{font-size:12px;margin:10px 0 4px}.tile small{font-size:9px;letter-spacing:0}.clientrow,.reward,.appt{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff14}.avatar,.rewardicon{width:39px;height:39px;border-radius:12px;background:#352517;color:#ffad55;display:grid;place-items:center;font-weight:800}.grow{flex:1;min-width:0}.grow b{font-size:13px;display:block}.grow small{margin-top:5px;font-size:9px;letter-spacing:.3px}.clientrow strong{font-family:'DM Mono';font-size:12px;color:#ffb15e}.dots{background:none;border:0;color:#d4a16d;font-size:22px}.pagehead{padding:15px 0 20px}.pagehead h1{margin-top:10px}.primary,.secondary{width:100%;border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:12px;letter-spacing:.4px}.primary{background:#e9943d;color:#17110b}.secondary{background:#2b2926;color:#f4b46c;border:1px solid #57412b}.search,input,select{width:100%;background:#191817;color:#f5f2ed;border:1px solid #3c3935;border-radius:10px;padding:13px;margin:8px 0 12px;font:inherit;font-size:12px}label{display:block;font-size:11px;color:#c5bdb3;margin:12px 0}label input,label select{display:block}.panel,.scanbox{padding:18px;border:1px solid #39322a;border-radius:16px;background:#191817;margin:15px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.datebox{background:#302216;border-radius:10px;padding:9px 12px;text-align:center;color:#ffb15e}.datebox b{font-size:19px;display:block}.datebox small{font-size:9px}.status{font-size:9px;color:#e5a65f;border:1px solid #644a2d;border-radius:20px;padding:6px 8px;white-space:nowrap}.qr{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:#111;padding:13px;border-radius:13px;width:max-content;margin:17px auto}.qr img{width:160px;height:160px}.qr b{font-size:20px}.memberhero{padding:24px 8px}.membercard{margin-top:25px;padding:20px;border-radius:20px;border:1px solid #a56a30;background:linear-gradient(140deg,#352315,#171513);text-align:center}.membercard .points{font-size:42px;font-weight:800;margin:20px 0 0}.membercard .points small{display:inline;font-size:10px}.membercard .qr{margin:12px auto}.membercard>small:last-child{color:#333}.modal{position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:18px}.dialog,#clientForm{position:relative;background:#191817;border:1px solid #614629;border-radius:20px;padding:23px;width:min(100%,420px);max-height:90vh;overflow:auto}.dialog h2,#clientForm h2{margin:9px 0}.close{position:absolute;right:16px;top:12px;background:none;border:0;color:white;font-size:25px}.scanbox{margin-top:18px}.scanbox>b{display:block;margin-bottom:10px}#reader{width:100%;max-width:340px;margin:12px auto;color:white}#reader video{border-radius:12px}.empty{color:#aaa;text-align:center;padding:30px 0}nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#151412f5;border-top:1px solid #ffffff18;display:flex;justify-content:center;z-index:6;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;max-width:170px;background:none;border:0;color:#d8a16a;font-size:19px}nav small{font-size:9px;margin-top:3px;color:#aaa;letter-spacing:.2px}@media(min-width:650px){main{padding-top:28px}.hero{padding:36px}.actions{grid-template-columns:repeat(4,1fr)}}
+/*! manrope - SIL Open Font License
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/*! dmmono - SIL Open Font License
+Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/* Local Google Fonts assets; licenses in src/fonts/. */
+/* latin-ext */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./fonts/dm-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./fonts/dm-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(./fonts/dm-mono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(./fonts/dm-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(./fonts/manrope-variable-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(./fonts/manrope-variable-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(./fonts/manrope-variable-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(./fonts/manrope-variable-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(./fonts/manrope-variable-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(./fonts/manrope-variable-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{font-family:Manrope,system-ui,sans-serif;color:#f5f2ed;background:#101010;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#30200f 0,transparent 34%),#101010;min-height:100vh;padding-bottom:90px}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ffffff16;position:sticky;top:0;background:#101010ed;backdrop-filter:blur(16px);z-index:5}.brand{display:flex;align-items:center;gap:11px}.mark{font-size:28px;color:#ff9b35}.brand b{font-size:12px;letter-spacing:2px}.brand small,.eyebrow,.muted,small{display:block;color:#9d9890;font-size:10px;letter-spacing:1px}.switch,.textbtn{background:transparent;border:1px solid #5a4835;color:#ffb15e;border-radius:20px;padding:9px 12px;font-size:10px;letter-spacing:1px}main{max-width:680px;margin:auto;padding:20px}.hero{padding:27px 22px 22px;border:1px solid #66431f;border-radius:22px;background:linear-gradient(140deg,#2c1d11,#171513 65%);position:relative;overflow:hidden}.hero:after{content:'✳';position:absolute;right:-20px;top:-35px;font-size:190px;color:#ffffff08}.eyebrow{color:#d58b43;font-family:'DM Mono',monospace}.hero h1,.pagehead h1,.memberhero h1{font-size:38px;line-height:1.04;margin:16px 0 10px;letter-spacing:-2px}.hero em,.pagehead em,.memberhero em{color:#f4a34c;font-style:normal}.hero p,.pagehead p{font-size:13px;color:#aaa49c;max-width:390px;line-height:1.6}.stats{display:flex;gap:0;margin-top:27px;border-top:1px solid #ffffff20;padding-top:18px}.stats div{flex:1}.stats b{font-size:24px;display:block}.stats small{font-size:9px;margin-top:3px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:27px 0 12px}.sectionhead h2,.panel h2{font-size:16px;margin:0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:112px;text-align:left;background:#1a1917;border:1px solid #39322a;border-radius:15px;padding:15px;color:#f5f2ed;font-size:22px}.tile b,.tile small{display:block}.tile b{font-size:12px;margin:10px 0 4px}.tile small{font-size:9px;letter-spacing:0}.reward,.appt{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff14}.avatar,.rewardicon{width:39px;height:39px;border-radius:12px;background:#352517;color:#ffad55;display:grid;place-items:center;font-weight:800}.grow{flex:1;min-width:0}.grow b{font-size:13px;display:block}.grow small{margin-top:5px;font-size:9px;letter-spacing:.3px}.dots{background:none;border:0;color:#d4a16d;font-size:22px}.pagehead{padding:15px 0 20px}.pagehead h1{margin-top:10px}.primary,.secondary{width:100%;border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:12px;letter-spacing:.4px}.primary{background:#e9943d;color:#17110b}.secondary{background:#2b2926;color:#f4b46c;border:1px solid #57412b}.search,input,select{width:100%;background:#191817;color:#f5f2ed;border:1px solid #3c3935;border-radius:10px;padding:13px;margin:8px 0 12px;font:inherit;font-size:12px}label{display:block;font-size:11px;color:#c5bdb3;margin:12px 0}label input,label select{display:block}.panel,.scanbox{padding:18px;border:1px solid #39322a;border-radius:16px;background:#191817;margin:15px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.datebox{background:#302216;border-radius:10px;padding:9px 12px;text-align:center;color:#ffb15e}.datebox b{font-size:19px;display:block}.datebox small{font-size:9px}.status{font-size:9px;color:#e5a65f;border:1px solid #644a2d;border-radius:20px;padding:6px 8px;white-space:nowrap}.qr{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;color:#111;padding:13px;border-radius:13px;width:max-content;margin:17px auto}.qr img{width:160px;height:160px}.qr b{font-size:20px}.memberhero{padding:24px 8px}.membercard{margin-top:25px;padding:20px;border-radius:20px;border:1px solid #a56a30;background:linear-gradient(140deg,#352315,#171513);text-align:center}.membercard .points{font-size:42px;font-weight:800;margin:20px 0 0}.membercard .points small{display:inline;font-size:10px}.membercard .qr{margin:12px auto}.membercard>small:last-child{color:#333}.modal{position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:18px}.dialog,#clientForm{position:relative;background:#191817;border:1px solid #614629;border-radius:20px;padding:23px;width:min(100%,420px);max-height:90vh;overflow:auto}.dialog h2,#clientForm h2{margin:9px 0}.close{position:absolute;right:16px;top:12px;background:none;border:0;color:white;font-size:25px}.scanbox{margin-top:18px}.scanbox>b{display:block;margin-bottom:10px}#reader{width:100%;max-width:340px;margin:12px auto;color:white}#reader video{border-radius:12px}.empty{color:#aaa;text-align:center;padding:30px 0}nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#151412f5;border-top:1px solid #ffffff18;display:flex;justify-content:center;z-index:6;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;max-width:170px;background:none;border:0;color:#d8a16a;font-size:19px}nav small{font-size:9px;margin-top:3px;color:#aaa;letter-spacing:.2px}@media(min-width:650px){main{padding-top:28px}.hero{padding:36px}.actions{grid-template-columns:repeat(4,1fr)}}
+
+/* Comunicazioni di servizio */
+.service-communication {
+  background: linear-gradient(145deg, #242426, #151517 70%);
+  border-color: #494447;
+}
+.service-communication h2 { margin-top: 8px; color: #eeeef0; }
+.service-communication .eyebrow { color: #c17d83; }
+.service-communication label { color: #d3d0d2; }
+.service-communication input, .service-communication select, .service-communication textarea {
+  width: 100%;
+  background: #111113;
+  color: #f5f2ed;
+  border: 1px solid #49464a;
+  border-radius: 10px;
+  padding: 13px;
+  font: inherit;
+  font-size: 13px;
+  margin: 8px 0 4px;
+}
+.service-communication textarea { resize: vertical; }
+.service-communication .primary { background: #d1d1d5; color: #171719; margin-top: 14px; }
+.service-communication .primary:disabled { opacity: .48; cursor: not-allowed; }
+.service-preview {
+  background: #141416;
+  border: 1px solid #454045;
+  border-left: 3px solid #87333f;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.service-preview strong { display: block; margin-top: 9px; color: #eeeef0; }
+.service-preview p, .notification-log-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.service-preview p { color: #c9c6c8; font-size: 13px; margin-bottom: 0; }
+.service-hint { color: #bdb8bd; font-size: 12px; line-height: 1.5; }
+.notification-log { padding: 14px 0; border-bottom: 1px solid #ffffff14; overflow-wrap: anywhere; }
+.notification-log .muted, .notification-log-body { margin-top: 5px; font-size: 12px; letter-spacing: 0; }
+.notification-error { color: #e77b7b; font-size: 12px; margin-top: 5px; }
+
+/* InkMe Studio — sistema visivo ADMIN */
+.studio-admin, body:has(#loginForm) { --studio-bg: #0B0B0D; --studio-surface: #17171A; --studio-raised: #222226; --studio-border: #38383E; --studio-text: #F2F2F4; --studio-muted: #A9A9B2; --studio-red: #A52C3B; --studio-active: #D34A58; --studio-mono: 'DM Mono', ui-monospace, monospace; font-family: Manrope, system-ui, sans-serif; color: var(--studio-text); }
+body:has(.studio-admin), body:has(#loginForm) { background: #0B0B0D; padding-bottom: 0; }
+.studio-admin { min-height: 100vh; min-height: 100dvh; background: var(--studio-bg); padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.studio-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.studio-icon { display: block; width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.studio-admin button, .studio-admin input, .studio-admin select, .studio-admin textarea { font-family: inherit; }
+.studio-admin button { cursor: pointer; }
+.studio-admin button:disabled { cursor: not-allowed; opacity: .55; }
+.studio-admin :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--studio-active); outline-offset: 3px; }
+.studio-admin .studio-header { height: auto; min-height: 68px; padding: 12px max(18px, env(safe-area-inset-right, 0px)) 12px max(18px, env(safe-area-inset-left, 0px)); background: #101013f5; border-bottom: 1px solid var(--studio-border); backdrop-filter: blur(14px); }
+.studio-admin .brand { gap: 12px; }
+.studio-brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #78303b; border-radius: 13px; color: #ed7983; background: radial-gradient(circle at 30% 20%, #48242b, #21171c 70%); }
+.studio-brand-mark .studio-icon { width: 25px; height: 25px; }
+.studio-admin .brand b { font-size: 19px; letter-spacing: -.8px; font-weight: 800; }
+.studio-admin .brand b span { color: #c4c4cd; font-weight: 600; }
+.studio-admin .brand small { margin-top: 2px; color: var(--studio-muted); font: 10px var(--studio-mono); letter-spacing: 1.3px; }
+.studio-admin .switch { min-height: 40px; padding: 8px 15px; color: var(--studio-muted); border: 1px solid var(--studio-border); background: var(--studio-surface); border-radius: 10px; font-size: 13px; letter-spacing: 0; }
+.studio-admin > main, .studio-admin #view > main { width: 100%; max-width: 1440px; margin: 0 auto; }
+.studio-admin > main { padding: clamp(18px, 3vw, 42px); }
+.studio-admin #view > main { padding: 0; }
+.studio-admin nav { height: calc(66px + env(safe-area-inset-bottom, 0px)); padding: 4px 6px env(safe-area-inset-bottom, 0px); background: #151518fa; border-top: 1px solid var(--studio-border); box-shadow: 0 -8px 25px #0005; }
+.studio-admin nav button { position: relative; display: flex; flex: 1; min-width: 0; max-width: 170px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px; border-radius: 10px; color: var(--studio-muted); font-size: 12px; font-weight: 600; }
+.studio-admin nav button[aria-current="page"] { color: #ff9ba4; background: #a52c3b25; }
+.studio-admin nav button[aria-current="page"]::before { content: ''; position: absolute; top: 0; width: 24px; height: 3px; border-radius: 3px; background: var(--studio-active); }
+.studio-admin .eyebrow { color: #d77882; font: 11px var(--studio-mono); letter-spacing: 1.5px; }
+.studio-admin .muted, .studio-admin small { color: var(--studio-muted); }
+.studio-admin .muted { font-size: 13px; letter-spacing: .1px; line-height: 1.5; }
+.studio-admin .pagehead h1, .studio-admin .hero h1 { color: var(--studio-text); font-weight: 800; letter-spacing: -1.8px; }
+.studio-admin .pagehead em, .studio-admin .hero em { color: #d9d9e0; font-style: normal; }
+.studio-admin .pagehead p, .studio-admin .hero p { color: var(--studio-muted); font-size: 15px; line-height: 1.55; }
+.studio-admin .panel, .studio-admin .scanbox,
+.studio-admin .dialog, .studio-admin #clientForm { background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 16px; box-shadow: 0 8px 22px #0003; }
+.studio-admin .panel h2, .studio-admin .sectionhead h2 { font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+.studio-admin .primary, .studio-admin .secondary { min-height: 44px; border-radius: 11px; font-size: 14px; font-weight: 700; letter-spacing: .1px; }
+.studio-admin .primary { color: #fff; background: var(--studio-red); border: 1px solid #c23e4d; }
+.studio-admin .secondary { color: var(--studio-text); background: var(--studio-raised); border: 1px solid var(--studio-border); }
+.studio-admin .primary:hover { background: #b83747; }
+.studio-admin .secondary:hover, .studio-admin .tile:hover { border-color: #696973; }
+.studio-admin label { color: #d3d3da; font-size: 13px; font-weight: 600; }
+.studio-admin :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { width: 100%; min-height: 44px; background: #101013; color: var(--studio-text); border: 1px solid var(--studio-border); border-radius: 10px; padding: 11px 13px; font-size: 16px; }
+.studio-admin textarea { resize: vertical; }
+.studio-admin input::placeholder, .studio-admin textarea::placeholder { color: #85858f; }
+.studio-admin input[type="checkbox"], .studio-admin input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--studio-active); }
+.studio-admin .reward, .studio-admin .appt { border-bottom: 1px solid var(--studio-border); padding: 15px 0; }
+.studio-admin .avatar, .studio-admin .rewardicon { background: #2a252b; color: #e1c4ca; border: 1px solid #49343b; }
+.studio-admin .grow b { font-size: 15px; }
+.studio-admin .grow small { font-size: 12px; letter-spacing: 0; }
+.studio-admin .dots, .studio-admin .textbtn { color: #d4d4dc; }
+.studio-admin .status, .studio-admin .datebox { color: #e1c4ca; background: #2a2026; border-color: #58313b; }
+.studio-admin .modal { background: #000c; }
+.studio-admin .dialog, .studio-admin #clientForm { width: min(100%, 500px); padding: clamp(18px, 3vw, 28px); }
+.studio-admin .close { color: var(--studio-muted); }
+.studio-admin .qr { background: #fff; color: #111; }
+.studio-admin .service-communication, .studio-admin .service-preview { border-color: var(--studio-border); }
+.studio-admin .service-preview { border-left-color: var(--studio-red); }
+.studio-admin .service-hint { color: var(--studio-muted); }
+/* Dashboard */
+.studio-admin > main:has(.dashboard-hero, #clientList) { min-width: 0; }
+.studio-admin .dashboard-hero { padding: clamp(20px, 3.5vw, 42px); background: linear-gradient(125deg, #242428, #17171A 70%); border: 1px solid var(--studio-border); border-radius: 20px; overflow: hidden; }
+.studio-admin .dashboard-hero::after { content: ''; position: absolute; top: -105px; right: -85px; width: 260px; height: 260px; border: 1px solid #a52c3b66; border-radius: 50%; box-shadow: 0 0 0 13px #a52c3b12, 0 0 0 27px #a52c3b0d, 0 0 0 42px #a52c3b0a; pointer-events: none; }
+.studio-admin .dashboard-hero h1 { font-size: clamp(32px, 4vw, 54px); }
+.studio-admin .dashboard-hero p { max-width: 460px; }
+.studio-admin .dashboard-stats { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border-top: 0; margin-top: 24px; padding: 0; }
+.studio-admin .dashboard-stats > div { min-width: 0; padding: clamp(10px, 1.8vw, 20px); border: 1px solid var(--studio-border); border-radius: 12px; background: #10101399; }
+.studio-admin .dashboard-stats small { color: var(--studio-muted); font: 10px var(--studio-mono); letter-spacing: .7px; overflow-wrap: anywhere; }
+.studio-admin .dashboard-stats b { margin-top: 7px; color: var(--studio-text); font-size: clamp(21px, 3vw, 34px); line-height: 1.1; letter-spacing: -1px; }
+.studio-admin .dashboard-actions .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.studio-admin .dashboard-actions .tile { min-width: 0; width: 100%; min-height: 102px; padding: 16px; color: var(--studio-text); background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 14px; }
+.studio-admin .action-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #e68a94; background: #a52c3b25; }
+.studio-admin .action-icon .studio-icon { width: 21px; height: 21px; }
+.studio-admin .dashboard-actions .tile b { margin: 10px 0 0; font-size: 14px; }
+.studio-admin .dashboard-recent { min-width: 0; width: 100%; margin-top: 24px; padding: 4px 18px 12px; background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 16px; }
+.studio-admin .dashboard-client-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .studio-admin { display: grid; grid-template-columns: 230px minmax(0, 1fr); grid-template-rows: auto 1fr; padding-bottom: 0; }
+  .studio-admin .studio-header { grid-column: 2; grid-row: 1; }
+  .studio-admin > main { grid-column: 2; grid-row: 2; align-self: start; }
+  .studio-admin nav { grid-column: 1; grid-row: 1 / 3; align-self: start; position: sticky; top: 0; bottom: auto; left: auto; right: auto; width: 230px; height: 100vh; height: 100dvh; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 28px 14px; border: 0; border-right: 1px solid var(--studio-border); background: #121215; box-shadow: none; }
+  .studio-admin nav::before { content: 'AREA STUDIO'; padding: 8px 12px 20px; color: var(--studio-muted); font: 11px var(--studio-mono); letter-spacing: 1.5px; }
+  .studio-admin nav button { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%; max-width: none; min-height: 46px; padding: 10px 13px; font-size: 15px; }
+  .studio-admin nav button[aria-current="page"]::before { top: 10px; left: 0; width: 3px; height: 26px; }
+}
+@media (max-width: 520px) {
+  .studio-admin .dashboard-stats { gap: 6px; }
+  .studio-admin .dashboard-stats > div { padding: 10px 7px; }
+  .studio-admin .dashboard-stats small { font-size: 11px; letter-spacing: .2px; }
+  .studio-admin .dashboard-actions .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .studio-admin .dashboard-actions .tile { padding: 10px 8px; min-height: 94px; }
+  .studio-admin .dashboard-actions .tile b { font-size: 12px; }
+  .studio-admin .dialog, .studio-admin #clientForm { max-height: 90dvh; }
+}
+body:has(#loginForm) .pagehead:has(#loginForm) { max-width: 440px; padding: clamp(24px, 7vh, 80px) 20px 24px; }
+body:has(#loginForm) .pagehead:has(#loginForm) em { color: #d77882; }
+body:has(#loginForm) #loginForm { background: var(--studio-surface); border: 1px solid var(--studio-border); border-radius: 16px; padding: 22px; }
+body:has(#loginForm) #loginForm .primary { background: var(--studio-red); color: #fff; min-height: 44px; }
+body:has(#loginForm) #loginForm input { background: #101013; border-color: var(--studio-border); font-size: 16px; }
+
+/* InkMe Studio — schermate operative */
+.studio-admin #view:has(#clientList),
+.studio-admin #view:has(#rewardForm),
+.studio-admin #view:has(#apptForm) { min-width: 0; }
+.studio-admin #view .studio-empty {
+  margin: 14px 0;
+  padding: 26px 18px;
+  border: 1px dashed var(--studio-border);
+  border-radius: 14px;
+  background: var(--studio-surface);
+  color: var(--studio-muted);
+  text-align: center;
+  font-size: 14px;
+}
+.studio-admin #view:has(#clientList) > .formgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 400px;
+  gap: 8px;
+}
+.studio-admin #view:has(#clientList) > .formgrid button {
+  background: var(--studio-surface);
+  color: var(--studio-text);
+  border: 1px solid var(--studio-border);
+}
+.studio-admin #view:has(#clientList [data-client]) #activeClients,
+.studio-admin #view:has(#clientList [data-restore]) #archivedClients {
+  background: #291b21;
+  border-color: var(--studio-active);
+  color: #ff9ba4;
+}
+.studio-admin #newClient { width: auto; margin: 16px 0 0; padding-inline: 20px; }
+.studio-admin #search {
+  display: block;
+  margin: 18px 0 12px;
+  border-color: #494950;
+  background: var(--studio-surface);
+}
+.studio-admin #clientList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.studio-admin #clientList .clientrow[hidden] { display: none; }
+.studio-admin .clientrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 13px;
+}
+.studio-admin .clientrow .avatar {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.studio-admin .clientrow .client-identity {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+}
+.studio-admin .clientrow .client-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  color: var(--studio-text);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.studio-admin .clientrow .client-identity small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.studio-admin .clientrow .client-contact { color: #d3d3da; }
+.studio-admin .clientrow .client-contact:empty { display: none; }
+.studio-admin .clientrow .client-meta { color: var(--studio-muted); }
+.studio-admin .clientrow .client-trailing {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 45%;
+}
+.studio-admin .clientrow .client-points {
+  min-width: 0;
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: #d9d9e0;
+  font: 500 14px var(--studio-mono);
+}
+.studio-admin .clientrow .client-trailing > button {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 42px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 4px 10px;
+  color: var(--studio-text);
+  background: var(--studio-raised);
+  border: 1px solid var(--studio-border);
+  border-radius: 10px;
+}
+.studio-admin .clientrow .dots { font-size: 23px; line-height: 1; }
+
+.studio-admin .client-detail { width: min(100%, 560px); }
+.studio-admin .client-detail > h2 {
+  margin: 8px 26px 4px 0;
+  font-size: clamp(24px, 5vw, 34px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.studio-admin .client-detail .client-detail-card {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: center;
+  width: 100%;
+  margin: 16px 0;
+  padding: 14px;
+  color: var(--studio-text);
+  background: var(--studio-raised);
+  border: 1px solid var(--studio-border);
+  border-left: 3px solid var(--studio-red);
+}
+.studio-admin .client-detail .client-detail-card img {
+  grid-row: span 3;
+  width: 136px;
+  height: 136px;
+  border-radius: 8px;
+  background: #fff;
+}
+.studio-admin .client-detail .client-detail-card > b {
+  font: 500 clamp(20px, 4vw, 28px) var(--studio-mono);
+  overflow-wrap: anywhere;
+}
+.studio-admin .client-detail .client-detail-card button { margin: 0 !important; }
+.studio-admin .client-detail-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.studio-admin .client-detail > h3 {
+  margin: 24px 0 8px !important;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--studio-border);
+  color: var(--studio-text);
+  font-size: 17px;
+}
+.studio-admin .client-detail .reward { gap: 10px; padding: 10px 0; }
+.studio-admin .client-detail .rewardicon { width: 32px; height: 32px; flex: none; }
+.studio-admin .client-detail .grow { overflow-wrap: anywhere; }
+
+.studio-admin #view > :is(.reward, .appt) {
+  min-width: 0;
+  margin: 8px 0;
+  padding: 14px 16px;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 13px;
+}
+.studio-admin #view:has(#rewardForm) > .reward .grow,
+.studio-admin #view:has(#apptForm) > .appt .grow { overflow-wrap: anywhere; }
+.studio-admin #rewardForm, .studio-admin #apptForm {
+  max-width: 680px;
+  margin: 16px 0 22px;
+}
+.studio-admin #apptForm .formgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.studio-admin #apptForm .formgrid label { min-width: 0; }
+.studio-admin #apptForm :is(input[type="date"], input[type="time"]) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.studio-admin #rewardForm h2, .studio-admin #apptForm h2 { margin: 0 0 14px; }
+.studio-admin #view:has(#rewardForm) > .reward .rewardicon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  font-size: 23px;
+}
+.studio-admin #view:has(#rewardForm) > .reward small {
+  color: #e6a1a8;
+  font: 12px var(--studio-mono);
+}
+.studio-admin #view:has(#rewardForm) [data-delete] {
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--studio-border);
+  border-radius: 10px;
+  background: var(--studio-raised);
+  color: #ef939d;
+}
+.studio-admin #view:has(#apptForm) > .appt {
+  display: grid;
+  grid-template-columns: minmax(112px, 145px) minmax(0, 1fr) auto auto;
+  gap: 12px;
+}
+.studio-admin .appt-when {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--studio-muted);
+  font: 11px var(--studio-mono);
+  overflow-wrap: anywhere;
+}
+.studio-admin .appt-when b { color: var(--studio-text); font-size: 17px; }
+.studio-admin #view:has(#apptForm) .status { justify-self: start; white-space: normal; }
+.studio-admin #view:has(#apptForm) [data-delete-appt] { width: auto; padding-inline: 14px; }
+
+@media (max-width: 600px) {
+  .studio-admin .clientrow {
+    gap: 8px;
+    padding: 8px;
+  }
+  .studio-admin .clientrow .avatar { flex-basis: 36px; width: 36px; height: 36px; }
+  .studio-admin .clientrow .client-trailing {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    max-width: 38%;
+  }
+  .studio-admin .clientrow .client-points {
+    width: 100%;
+    max-width: 100%;
+    font-size: 12px;
+  }
+  .studio-admin .clientrow .client-trailing > button {
+    width: auto;
+    min-width: 42px;
+    padding: 4px 5px;
+  }
+  .studio-admin .clientrow .client-trailing > [data-restore] {
+    font-size: 12px;
+  }
+  .studio-admin #view:has(#apptForm) > .appt {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 12px;
+  }
+  .studio-admin .appt-when, .studio-admin #view:has(#apptForm) .grow { grid-column: 1 / -1; }
+  .studio-admin #view:has(#apptForm) [data-delete-appt] { min-height: 40px; }
+}
+@media (max-width: 480px) {
+  .studio-admin .client-detail .client-detail-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .studio-admin .client-detail .client-detail-card img { grid-row: auto; }
+  .studio-admin .client-detail-actions { grid-template-columns: minmax(0, 1fr); }
+  .studio-admin #apptForm .formgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .studio-admin .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-admin .dashboard-stats > :last-child { grid-column: 1 / -1; }
+}
+
+/* InkMe Studio — Centro Notifiche */
+.studio-admin #view > .studio-notifications {
+  --studio-bg: #0B0B0D;
+  --studio-surface: #17171A;
+  --studio-raised: #222226;
+  --studio-border: #38383E;
+  --studio-text: #F2F2F4;
+  --studio-muted: #A9A9B2;
+  --studio-red: #A52C3B;
+  --studio-active: #D34A58;
+  --studio-mono: 'DM Mono', ui-monospace, monospace;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  min-width: 0;
+  color: var(--studio-text);
+  font-family: Manrope, system-ui, sans-serif;
+}
+body:has(#serviceCommunication) { background: #0B0B0D; padding-bottom: 0; }
+.studio-admin #view > .studio-notifications .pagehead { padding: 8px 0 16px; }
+.studio-admin #view > .studio-notifications .pagehead h1 {
+  color: var(--studio-text);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+}
+.studio-admin #view > .studio-notifications .pagehead em { color: #d9d9e0; }
+.studio-admin #view > .studio-notifications :is(.pagehead p, .muted, .service-hint) {
+  color: var(--studio-muted);
+  line-height: 1.55;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.studio-admin #view > .studio-notifications > .panel {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: clamp(16px, 2.4vw, 26px);
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 22px #0003;
+}
+.studio-admin #view > .studio-notifications .panel h2 {
+  margin: 0 0 10px;
+  color: var(--studio-text);
+  font-size: 20px;
+  letter-spacing: -.5px;
+}
+.studio-admin #view > .studio-notifications .eyebrow {
+  color: #d77882;
+  font: 11px var(--studio-mono);
+  letter-spacing: 1.2px;
+}
+.studio-admin #view > .studio-notifications .service-communication {
+  background: linear-gradient(135deg, #222226, #17171A 70%);
+  border-top: 2px solid var(--studio-red);
+}
+.studio-admin #view > .studio-notifications .service-communication h2 { margin-top: 8px; }
+.studio-admin #view > .studio-notifications label,
+.studio-admin .client-detail section:has(#preferenceStatus) label {
+  color: #d3d3da;
+  font-size: 14px;
+  font-weight: 600;
+}
+.studio-admin #view > .studio-notifications :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 7px 0 0;
+  padding: 11px 13px;
+  border: 1px solid var(--studio-border);
+  border-radius: 10px;
+  background: #101013;
+  color: var(--studio-text);
+  font: 16px Manrope, system-ui, sans-serif;
+}
+.studio-admin #view > .studio-notifications textarea { resize: vertical; line-height: 1.5; }
+.studio-admin #view > .studio-notifications :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--studio-active);
+  outline-offset: 2px;
+}
+.studio-admin #view > .studio-notifications #serviceEligibility {
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-left: 3px solid var(--studio-red);
+  border-radius: 6px;
+  background: #18181c;
+  font-size: 13px;
+}
+.studio-admin #view > .studio-notifications .service-preview {
+  padding: 16px;
+  margin: 18px 0 4px;
+  background: #101013;
+  border: 1px solid var(--studio-border);
+  border-left: 3px solid var(--studio-red);
+  border-radius: 12px;
+}
+.studio-admin #view > .studio-notifications .service-preview strong,
+.studio-admin #view > .studio-notifications .service-preview p {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.studio-admin #view > .studio-notifications .service-preview strong { font-size: 16px; }
+.studio-admin #view > .studio-notifications .service-preview p { font-size: 14px; }
+.studio-admin #view > .studio-notifications :is(.primary, .secondary) {
+  min-height: 44px;
+  border-radius: 10px;
+  font: 700 14px Manrope, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.studio-admin #view > .studio-notifications .primary {
+  background: var(--studio-red);
+  border: 1px solid #c23e4d;
+  color: #fff;
+}
+.studio-admin #view > .studio-notifications .secondary {
+  background: var(--studio-raised);
+  border: 1px solid var(--studio-border);
+  color: var(--studio-text);
+}
+.studio-admin #view > .studio-notifications #reloadServicePreferences {
+  width: auto;
+  padding: 8px 14px;
+}
+.studio-admin #view > .studio-notifications button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.studio-admin #view > .studio-notifications :is(#serviceCommunicationStatus, #marketingReminderStatus, #templateStatus):not(:empty) {
+  padding: 12px 14px;
+  background: var(--studio-raised);
+  border: 1px solid var(--studio-border);
+  border-left: 3px solid #b66b75;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.studio-admin #view > .studio-notifications #notificationHistory {
+  display: grid;
+  gap: 10px;
+}
+.studio-admin #view > .studio-notifications .notification-log {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--studio-border);
+  border-radius: 11px;
+  background: #101013;
+}
+.studio-admin #view > .studio-notifications .notification-log > strong { color: var(--studio-text); }
+.studio-admin #view > .studio-notifications .notification-log .muted { font-size: 13px; }
+.studio-admin #view > .studio-notifications .notification-log-body {
+  color: #d3d3da;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio-admin #view > .studio-notifications .notification-error {
+  color: #ff9ba4;
+  font-size: 13px;
+}
+
+/* Preferenze nella scheda cliente */
+.studio-admin .client-detail section:has(#preferenceStatus) {
+  padding: 16px;
+  border: 1px solid var(--studio-border);
+  background: #141417;
+}
+.studio-admin .client-detail section:has(#preferenceStatus) h3 { margin: 0 0 12px !important; }
+.studio-admin .client-detail section:has(#preferenceStatus) label {
+  gap: 10px;
+  margin: 8px 0;
+  padding: 12px !important;
+  border: 1px solid var(--studio-border);
+  border-radius: 11px;
+  background: var(--studio-surface);
+  cursor: pointer;
+}
+.studio-admin .client-detail section:has(#preferenceStatus) label:has(input:checked) {
+  border-color: #78404a;
+  background: #291b21;
+}
+.studio-admin .client-detail section:has(#preferenceStatus) label > span { flex: 1; }
+.studio-admin .client-detail section:has(#preferenceStatus) label::after {
+  content: 'Disattivo';
+  color: var(--studio-muted);
+  font: 10px var(--studio-mono);
+}
+.studio-admin .client-detail section:has(#preferenceStatus) label:has(input:checked)::after {
+  content: 'Attivo';
+  color: #ff9ba4;
+}
+.studio-admin .client-detail section:has(#preferenceStatus) label input { order: 2; }
+.studio-admin .client-detail section:has(#preferenceStatus) label:has(input:disabled) {
+  opacity: .65;
+  cursor: wait;
+}
+.studio-admin .client-detail section:has(#preferenceStatus) input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--studio-active);
+}
+.studio-admin #preferenceStatus { margin: 10px 0 0; line-height: 1.5; }
+
+@media (min-width: 900px) {
+  .studio-admin #view > .studio-notifications {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .studio-admin #view > .studio-notifications .pagehead { grid-column: 1 / -1; }
+  .studio-admin #view > .studio-notifications > .panel { margin: 0; }
+  .studio-admin #view > .studio-notifications > .service-communication { grid-column: 1; grid-row: 2 / span 3; }
+  .studio-admin #view > .studio-notifications > .panel:has(#notificationHistory) { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .studio-admin #view > .studio-notifications > .panel { padding: 14px; }
+  .studio-admin .client-detail section:has(#preferenceStatus) { padding: 12px; }
+}
+@media (max-width: 430px) {
+  .studio-admin .client-detail section:has(#preferenceStatus) label::after {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .studio-admin .client-detail section:has(#preferenceStatus) label > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* InkMe Studio — dialoghi e controlli temporanei */
+body:has(.studio-admin .modal) { overflow: hidden; }
+.studio-admin .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top, 0px))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(14px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #000c;
+  backdrop-filter: blur(4px);
+}
+.studio-admin .modal :is(.dialog, #clientForm) {
+  position: relative;
+  width: min(100%, 500px);
+  min-width: 0;
+  max-height: 90vh;
+  max-height: min(90dvh, 100%);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #494950;
+  border-radius: 18px;
+  background: #17171A;
+  color: var(--studio-text);
+  box-shadow: 0 24px 70px #0009;
+  animation: studio-dialog-enter .18s ease-out;
+}
+.studio-admin #view .modal .client-detail { width: min(100%, 560px); }
+.studio-admin .modal :is(h2, h3) { color: var(--studio-text); line-height: 1.25; }
+.studio-admin .modal :is(h2, h3, p, .grow) { overflow-wrap: anywhere; }
+.studio-admin .modal .eyebrow { color: #d77882; margin-right: 36px; }
+.studio-admin .modal .close {
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--studio-border);
+  border-radius: 10px;
+  background: var(--studio-raised);
+  color: var(--studio-muted);
+  font-size: 23px;
+  line-height: 1;
+}
+.studio-admin .modal .close:hover { color: var(--studio-text); border-color: #696973; }
+.studio-admin .modal :is(.primary, .secondary) {
+  min-height: 44px;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.studio-admin .modal #deleteClient {
+  color: #ff9ba4;
+  background: #301b21;
+  border-color: #78404a;
+}
+.studio-admin .modal #deleteClient:hover { background: #41222b; }
+.studio-admin .modal :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  min-width: 0;
+  min-height: 44px;
+  margin: 7px 0 10px;
+  font-size: 16px;
+  scroll-margin-block: 20px;
+}
+.studio-admin .modal :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--studio-active);
+  outline-offset: 2px;
+}
+.studio-admin .modal #preferenceStatus:not(:empty),
+.studio-admin #view :is(#serviceCommunicationStatus, #marketingReminderStatus, #templateStatus):not(:empty) {
+  padding: 10px 12px;
+  border: 1px solid var(--studio-border);
+  border-left: 3px solid #b66b75;
+  border-radius: 9px;
+  background: var(--studio-raised);
+  color: var(--studio-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.studio-admin :is(select, textarea):disabled { opacity: .65; cursor: not-allowed; }
+.studio-admin select {
+  appearance: none;
+  padding-right: 38px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23A9A9B2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7 5 5 5-5'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 18px !important;
+}
+@keyframes studio-dialog-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 480px) {
+  .studio-admin .modal :is(.dialog, #clientForm) {
+    padding: 16px;
+    border-radius: 14px;
+    scrollbar-gutter: auto;
+  }
+  .studio-admin .modal .formgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 480px) {
+  .studio-admin .modal { place-items: start center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-admin .modal :is(.dialog, #clientForm) { animation: none; }
+}

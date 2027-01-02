@@ -1,0 +1,156 @@
+name: InkMe Android APKs
+
+on:
+  push:
+    branches:
+      - fix/studio-notifications-qr-onboarding-20270101
+    paths:
+      - '.github/workflows/inkme-android-apks.yml'
+      - 'src/**'
+      - 'index.html'
+      - 'client.html'
+      - 'vite*.config.js'
+      - 'capacitor.config.json'
+      - 'android/**'
+      - 'native/studio/**'
+      - 'native/ios-client/capacitor.config.json'
+      - 'native/ios-client/package.json'
+      - 'package.json'
+      - '.github/scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inkme-android-apks
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: fix/studio-notifications-qr-onboarding-20270101
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npm install --prefix native/ios-client --no-audit --no-fund
+
+      - name: Save updated package locks
+        run: |
+          if ! git diff --quiet -- package-lock.json native/ios-client/package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json native/ios-client/package-lock.json
+            git commit -m "chore: update package locks for live updates"
+            git push origin HEAD:fix/studio-notifications-qr-onboarding-20270101
+          fi
+
+      - name: Build Studio web assets
+        env:
+          VITE_STUDIO_FCM_ENABLED: 'true'
+        run: npx vite build --config vite.studio.config.js
+
+      - name: Confirm Studio Firebase config
+        run: |
+          test -f native/studio/android/app/google-services.json
+          grep -q '"package_name": "it.inkme.studio"' native/studio/android/app/google-services.json
+          echo "STUDIO_FIREBASE_CONFIG=present" >> "$GITHUB_ENV"
+
+      - name: Sync Studio Capacitor
+        run: npx cap sync android
+        working-directory: native/studio
+
+      - name: Build Studio APK
+        run: bash gradlew assembleDebug
+        working-directory: native/studio/android
+
+      - name: Configure Client Firebase
+        run: |
+          cp native/studio/android/app/google-services.json android/app/google-services.json
+          grep -q '"package_name": "it.inkme.client"' android/app/google-services.json
+          echo "CLIENT_FIREBASE_CONFIG=present" >> "$GITHUB_ENV"
+
+      - name: Build Client web assets
+        run: npx vite build --config vite.ios-client.config.js --outDir dist-client
+
+      - name: Sync Client Capacitor
+        run: npx cap sync android
+
+      - name: Build Client APK
+        run: bash gradlew assembleDebug
+        working-directory: android
+
+
+      - name: Create signed OTA bundles
+        env:
+          INKME_OTA_PRIVATE_KEY: ${{ secrets.INKME_OTA_PRIVATE_KEY }}
+        run: |
+          if [ -z "$INKME_OTA_PRIVATE_KEY" ]; then
+            echo "Secret INKME_OTA_PRIVATE_KEY mancante. Nessun bundle OTA pubblicato."
+            exit 1
+          fi
+          BUNDLE_ID="$(git rev-parse HEAD)"
+          mkdir -p release/ota/client release/ota/studio
+          (cd dist-client && zip -qr "$GITHUB_WORKSPACE/release/ota/client/$BUNDLE_ID.zip" .)
+          (cd dist-studio && zip -qr "$GITHUB_WORKSPACE/release/ota/studio/$BUNDLE_ID.zip" .)
+          INKME_OTA_BUNDLE_ID="$BUNDLE_ID" node .github/scripts/create-ota-release.mjs "$BUNDLE_ID" "$GITHUB_WORKSPACE/release/ota"
+
+      - name: Checkout OTA publishing branch
+        uses: actions/checkout@v4
+        with:
+          ref: ota
+          path: ota-publish
+
+      - name: Publish signed OTA bundles
+        run: |
+          git -C ota-publish rm -rf . || true
+          mkdir -p ota-publish/client ota-publish/studio
+          cp release/ota/client/* ota-publish/client/
+          cp release/ota/studio/* ota-publish/studio/
+          git -C ota-publish config user.name "github-actions[bot]"
+          git -C ota-publish config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C ota-publish add client studio
+          git -C ota-publish commit -m "Publish signed InkMe OTA bundles"
+          git -C ota-publish push origin HEAD:ota
+
+      - name: Prepare APK package
+        run: |
+          mkdir -p release
+          cp native/studio/android/app/build/outputs/apk/debug/app-debug.apk release/InkMe-Studio-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/InkMe-Client-debug.apk
+          cat > release/README.txt <<EOF
+          InkMe Android debug package
+          Studio Firebase configuration: ${STUDIO_FIREBASE_CONFIG}
+          Client Firebase configuration: ${CLIENT_FIREBASE_CONFIG}
+          Studio package: it.inkme.studio
+          EOF
+          cd release && zip -9 ../InkMe-Android-APKs.zip *.apk README.txt
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: InkMe-Android-APKs
+          path: |
+            release/InkMe-Android-APKs.zip
+            release/InkMe-Studio-debug.apk
+            release/InkMe-Client-debug.apk
+          retention-days: 14
+
+# Trigger OTA rebuild for the latest Client first-access correction.

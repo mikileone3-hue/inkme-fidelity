@@ -1,0 +1,11 @@
+{
+  "name": "inkme-studio-native",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/push-notifications": "^9.0.3",
+    "@capawesome/capacitor-live-update": "^9.1.0"
+  }
+}
